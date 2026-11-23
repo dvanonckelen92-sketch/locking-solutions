@@ -43,7 +43,9 @@ const { src, alt, position = 'center' } = Astro.props;
         mask-image: var(--hole);
         mask-repeat: no-repeat;
         mask-position: center;
-        animation: open-hole linear both;
+        animation-name: open-hole;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: entry 10% cover 50%;
       }

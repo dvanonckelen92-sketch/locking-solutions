@@ -236,7 +236,11 @@ a {
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal {
-      animation: reveal linear both;
+      /* Losse eigenschappen: de minifier voegt een shorthand met view() samen,
+         en die vorm negeert Chrome. */
+      animation-name: reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% entry 40%;
     }
