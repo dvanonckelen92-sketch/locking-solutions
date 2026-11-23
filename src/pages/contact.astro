@@ -1,0 +1,160 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CallCta from '../components/CallCta.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { business } from '../data/business';
+import { breadcrumbs, localBusiness } from '../data/schema';
+import van from '../assets/bestelwagen-locking-solutions.jpg';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact' }];
+const vanImg = await getImage({ src: van, width: 1200, format: 'jpg' });
+const imageUrl = new URL(vanImg.src, Astro.site).href;
+---
+
+<Base
+  title="Contact slotenmaker in Heers"
+  description="Contacteer Locking Solutions in Heers: +32 494 48 66 70 of info@lockingsolutions.be. Kantoor ma–vr 8–18 uur, interventies 24/7."
+  jsonLd={[localBusiness(imageUrl), breadcrumbs(crumbs)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Bel ons. Voor interventies dag en nacht."
+    lede="Buitengesloten of dringend hulp nodig? Bellen is het snelst. Voor een vraag of een afspraak kan u ook mailen."
+  >
+    <p class="hero-links">
+      Lees ook hoe een <a class="inline-link" href="/diensten/deur-openen">interventie bij een dichtgevallen deur</a>{' '}
+      verloopt, of wat we doen na een <a class="inline-link" href="/diensten/herstelling-na-inbraak">inbraak</a>.
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap cards">
+      <a class="card dark big" href={business.phoneHref}>
+        <span class="icon"><Icon name="phone" /></span>
+        <span class="k">Telefoon · 24/7</span>
+        <span class="v">{business.phoneDisplay}</span>
+      </a>
+      <a class="card" href={`mailto:${business.email}`}>
+        <span class="icon"><Icon name="mail" /></span>
+        <span class="k">E-mail</span>
+        <span class="v">{business.email}</span>
+      </a>
+      <a class="card" href={business.mapsHref} rel="noopener">
+        <span class="icon"><Icon name="pin" /></span>
+        <span class="k">Adres</span>
+        <span class="v">{business.street}<br />{business.postalCode} {business.city}</span>
+      </a>
+      <div class="card">
+        <span class="icon"><Icon name="clock" /></span>
+        <span class="k">Openingsuren</span>
+        <dl>
+          <dt>{business.hours.label}</dt>
+          <dd>{business.hours.opens}–{business.hours.closes}</dd>
+          <dt>Interventies</dt>
+          <dd>24/7</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap">
+      <ContactForm />
+      <p class="legal mute">{business.name} · {business.street}, {business.postalCode} {business.city} · Btw {business.vat}</p>
+    </div>
+  </section>
+
+  <CallCta title="Liever meteen iemand aan de lijn?" />
+</Base>
+
+<style>
+  .hero-links {
+    margin-top: 20px;
+    max-width: 60ch;
+    color: var(--mute-dark);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 32px;
+    min-height: 220px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line-light);
+    background: #fff;
+    text-decoration: none;
+    transition:
+      border-color 0.3s var(--ease),
+      transform 0.3s var(--ease);
+  }
+  a.card:hover {
+    border-color: var(--ink);
+    transform: translateY(-3px);
+  }
+  .card.dark {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .card.dark:hover {
+    border-color: var(--blue);
+  }
+  .icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--ink);
+    margin-bottom: auto;
+  }
+  .icon :global(svg) {
+    width: 20px;
+  }
+  .k {
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .v {
+    font-family: var(--font-head);
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .big .v {
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 16px;
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  dd {
+    margin: 0;
+  }
+  .legal {
+    margin-top: 32px;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 720px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

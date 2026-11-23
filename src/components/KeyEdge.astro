@@ -1,0 +1,55 @@
+---
+// Sectieovergang in de vorm van een sleutelbaard. De kleur is die van de
+// sectie eronder; "flip" zet de tanden naar beneden voor een overgang
+// naar een sectie erboven.
+interface Props {
+  color?: 'ink' | 'paper';
+  flip?: boolean;
+}
+const { color = 'ink', flip = false } = Astro.props;
+
+// Vast patroon van insnijdingen (diepte 0 tot 1), zoals de code van een sleutel.
+const cuts = [0.2, 0.9, 0.5, 0.75, 0.3, 1, 0.45, 0.65, 0.15, 0.85, 0.55, 0.35];
+const w = 1440;
+const h = 56;
+const step = w / cuts.length;
+let d = `M0 ${h} L0 ${h * 0.55}`;
+cuts.forEach((c, i) => {
+  const x = i * step;
+  const y = h * 0.55 - c * h * 0.5;
+  d += ` L${x + step * 0.22} ${h * 0.55} L${x + step * 0.42} ${y} L${x + step * 0.58} ${y} L${x + step * 0.78} ${h * 0.55}`;
+});
+d += ` L${w} ${h * 0.55} L${w} ${h} Z`;
+---
+
+<div class:list={['edge', color, { flip }]} aria-hidden="true">
+  <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
+    <path d={d} />
+  </svg>
+</div>
+
+<style>
+  .edge {
+    line-height: 0;
+    margin-top: -1px;
+  }
+  .edge svg {
+    width: 100%;
+    height: clamp(28px, 4vw, 56px);
+  }
+  .ink path {
+    fill: var(--ink);
+  }
+  .paper path {
+    fill: var(--paper);
+  }
+  .ink {
+    background: var(--paper);
+  }
+  .paper {
+    background: var(--ink);
+  }
+  .flip svg {
+    transform: scaleY(-1);
+  }
+</style>

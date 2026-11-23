@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CallCta from '../components/CallCta.astro';
+import { business, host } from '../data/business';
+import { breadcrumbs } from '../data/schema';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Privacyverklaring' }];
+const updated = '23 november 2026';
+---
+
+<Base
+  title="Privacyverklaring"
+  description="Hoe Locking Solutions omgaat met uw persoonsgegevens: welke gegevens we verwerken, waarom, hoe lang, en welke rechten u hebt."
+  jsonLd={[breadcrumbs(crumbs)]}
+>
+  <PageHero crumbs={crumbs} title="Privacyverklaring" lede={`Laatst bijgewerkt op ${updated}.`} />
+
+  <section class="section">
+    <div class="wrap">
+      <article class="prose privacy">
+        <h2>Wie is verantwoordelijk?</h2>
+        <p>
+          {business.name}, {business.street}, {business.postalCode} {business.city}, btw {business.vat}, is
+          verantwoordelijk voor de verwerking van uw persoonsgegevens. Voor vragen over privacy kan u terecht bij
+          {' '}<a href={`mailto:${business.email}`}>{business.email}</a> of op {business.phoneDisplay}.
+        </p>
+
+        <h2>Welke gegevens verwerken we?</h2>
+        <p>We verwerken alleen de gegevens die u zelf aan ons geeft:</p>
+        <ul>
+          <li>wanneer u belt of mailt: uw naam, telefoonnummer, e-mailadres en wat u ons vertelt;</li>
+          <li>wanneer u het contactformulier gebruikt: uw naam, e-mailadres, eventueel uw telefoonnummer, en uw bericht;</li>
+          <li>wanneer we bij u een opdracht uitvoeren: het adres van de interventie en de gegevens die nodig zijn voor de factuur.</li>
+        </ul>
+
+        <h2>Waarom gebruiken we die gegevens?</h2>
+        <ul>
+          <li>om uw vraag te beantwoorden en een interventie of afspraak in te plannen;</li>
+          <li>om de opdracht uit te voeren en te factureren;</li>
+          <li>om te voldoen aan wettelijke verplichtingen, zoals de boekhoudwetgeving.</li>
+        </ul>
+        <p>
+          De rechtsgrond is de uitvoering van een overeenkomst of de stappen die u daarvoor vraagt, en onze wettelijke
+          verplichtingen. We gebruiken uw gegevens niet voor reclame en verkopen ze niet door.
+        </p>
+
+        <h2>Wie krijgt uw gegevens?</h2>
+        <p>
+          We delen uw gegevens alleen met partijen die we nodig hebben om onze diensten te leveren, zoals onze
+          boekhouder. Deze website en het contactformulier draaien bij {host.name}. Berichten via het formulier worden
+          daar opgeslagen en naar ons e-mailadres doorgestuurd. {host.name} is gevestigd in de Verenigde Staten; hoe
+          zij met gegevens omgaan, leest u in het{' '}
+          <a href={host.privacyUrl} rel="noopener">privacybeleid van {host.name}</a>.
+        </p>
+
+        <h2>Hoe lang bewaren we ze?</h2>
+        <p>
+          Niet langer dan nodig. Een vraag die niet tot een opdracht leidt, verwijderen we zodra ze afgehandeld is.
+          Facturen en de gegevens die erbij horen, bewaren we zo lang als de boekhoudwetgeving dat oplegt.
+        </p>
+
+        <h2>Cookies en statistieken</h2>
+        <p>
+          Deze website plaatst geen cookies en gebruikt geen statistiek- of advertentiediensten. De lettertypes staan op
+          onze eigen server, zodat uw bezoek niet aan derden wordt doorgegeven. Klikt u op de link naar Google Maps, dan
+          gelden vanaf dan de voorwaarden van Google.
+        </p>
+
+        <h2>Uw rechten</h2>
+        <p>
+          U hebt het recht om uw gegevens in te kijken, te laten verbeteren of te laten wissen, de verwerking te laten
+          beperken, bezwaar te maken en uw gegevens over te dragen. Stuur daarvoor een mail naar
+          {' '}<a href={`mailto:${business.email}`}>{business.email}</a>. We antwoorden binnen een maand.
+        </p>
+        <p>
+          Bent u het niet eens met hoe we met uw gegevens omgaan, dan kan u een klacht indienen bij de
+          {' '}<a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">Gegevensbeschermingsautoriteit</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <CallCta />
+</Base>
+
+<style>
+  .privacy {
+    max-width: 68ch;
+  }
+  .privacy h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    margin-top: 48px;
+  }
+  .privacy h2:first-child {
+    margin-top: 0;
+  }
+  .privacy ul {
+    padding-left: 1.2em;
+    margin: 0 0 1em;
+  }
+  .privacy li {
+    margin-bottom: 6px;
+  }
+  .privacy li::marker {
+    color: var(--blue-ink);
+  }
+</style>

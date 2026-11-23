@@ -1,0 +1,55 @@
+---
+import Dial from './Dial.astro';
+import Icon from './Icon.astro';
+import KeyEdge from './KeyEdge.astro';
+import { business } from '../data/business';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Nood aan een slotenmaker?',
+  text = 'Jezelf buitengesloten, een defect slot, of wilt u uw woning beter beveiligen? Bel ons. Voor interventies zijn we dag en nacht bereikbaar.',
+} = Astro.props;
+---
+
+<KeyEdge color="ink" />
+<section class="cta dark section">
+  <div class="wrap inner">
+    <div class="copy reveal">
+      <h2>{title}</h2>
+      <p class="lede">{text}</p>
+      <div class="actions">
+        <a class="btn btn-blue" href={business.phoneHref}><Icon name="phone" /> {business.phoneDisplay}</a>
+        <a class="btn btn-ghost" href={`mailto:${business.email}`}><Icon name="mail" /> {business.email}</a>
+      </div>
+    </div>
+    <Dial />
+  </div>
+</section>
+
+<style>
+  .inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 48px;
+  }
+  .inner > :global(.dial) {
+    justify-self: center;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  @media (max-width: 860px) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+    .actions .btn {
+      white-space: normal;
+    }
+  }
+</style>

@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Astro bouwt over-ons.html enz.; Netlify serveert die op /over-ons
+# (Pretty URLs staan standaard aan). 404.html wordt automatisch gebruikt.

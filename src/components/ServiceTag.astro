@@ -1,0 +1,129 @@
+---
+// Dienstkaart in de vorm van een sleutellabel. Bij hover zwaait het label
+// aan zijn ring, zoals een label aan een sleutelbos.
+import Icon from './Icon.astro';
+import type { Service } from '../data/services';
+
+interface Props {
+  service: Service;
+  index: number;
+  tone?: 'dark' | 'light';
+}
+const { service, index, tone = 'light' } = Astro.props;
+---
+
+<li class:list={['tag', `tone-${tone}`]}>
+  <a href={`/diensten/${service.slug}`}>
+    <span class="ring" aria-hidden="true"></span>
+    {service.urgent && <span class="code"><span class="urgent">24/7</span></span>}
+    <h3>{service.name}</h3>
+    <p>{service.short}</p>
+    <span class="more">Meer over {service.name.toLowerCase()} <Icon name="arrow" /></span>
+  </a>
+</li>
+
+<style>
+  .tag {
+    list-style: none;
+    transform-origin: 34px 34px;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tag:hover {
+      transform: rotate(-2.5deg);
+    }
+  }
+  a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 64px 26px 24px;
+    text-decoration: none;
+    border-radius: 6px 22px 22px 22px;
+    border: 1.5px solid var(--line-light);
+    background: #fff;
+    transition:
+      border-color 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+  .tone-dark a {
+    color: var(--paper);
+    background: var(--ink-2);
+    border-color: var(--line-dark);
+  }
+  a:hover {
+    border-color: var(--ink);
+    box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.35);
+  }
+  .tone-dark a:hover {
+    border-color: var(--blue);
+  }
+  .ring {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    opacity: 0.85;
+  }
+  .ring::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: var(--blue);
+    transform: scale(0);
+    transition: transform 0.35s var(--ease);
+  }
+  a:hover .ring::after {
+    transform: scale(1);
+  }
+  .code {
+    position: absolute;
+    top: 25px;
+    right: 24px;
+    display: flex;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+  .urgent {
+    color: var(--blue-ink);
+    font-weight: 700;
+  }
+  .tone-dark .urgent {
+    color: var(--blue);
+  }
+  h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+  p {
+    color: var(--mute-light);
+    font-size: 0.98rem;
+    flex: 1;
+  }
+  .tone-dark p {
+    color: var(--mute-dark);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-top: 8px;
+  }
+  .more :global(svg) {
+    width: 16px;
+    transition: transform 0.3s var(--ease);
+  }
+  a:hover .more :global(svg) {
+    transform: translateX(4px);
+  }
+</style>

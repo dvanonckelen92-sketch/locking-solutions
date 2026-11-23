@@ -1,0 +1,144 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Keyhole from '../components/Keyhole.astro';
+import CallCta from '../components/CallCta.astro';
+import { business } from '../data/business';
+import { breadcrumbs, localBusiness } from '../data/schema';
+import van from '../assets/bestelwagen-locking-solutions.jpg';
+import robby from '../assets/robby-adams.jpg';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Over ons' }];
+const vanImg = await getImage({ src: van, width: 1200, format: 'jpg' });
+const imageUrl = new URL(vanImg.src, Astro.site).href;
+
+const values = [
+  { k: 'Kwaliteit', t: 'Een oplossing die veilig en duurzaam is, ook op lange termijn.' },
+  { k: 'Service', t: 'Bereikbaar voor interventies, dag en nacht, 7 dagen op 7.' },
+  { k: 'Vertrouwen', t: 'Meedenken met de klant, want elke situatie is anders.' },
+];
+---
+
+<Base
+  title="Over ons: slotenmaker Robby Adams"
+  description="Locking Solutions uit Heers staat voor kwaliteit, service en vertrouwen. Maak kennis met zaakvoerder en technieker Robby Adams."
+  ogImage={robby}
+  jsonLd={[localBusiness(imageUrl), breadcrumbs(crumbs)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Vakmanschap, betrouwbaarheid en een persoonlijke service."
+  />
+
+  <section class="section">
+    <div class="wrap story">
+      <div class="text prose">
+        <p class="big">
+          Bij Locking Solutions kunt u rekenen op vakmanschap, betrouwbaarheid en een persoonlijke service. Met jarenlange
+          ervaring als slotenmaker weten we als geen ander hoe belangrijk een goede beveiliging van uw woning of bedrijf is.
+        </p>
+        <p>
+          Van het vervangen of herstellen van <a href="/diensten/sloten-en-cilinders">sloten</a> voor{' '}
+          <a href="/diensten/ramen-en-schuiframen">ramen en deuren</a> tot het oplossen van problemen met
+          toegangscontrole: u kan rekenen op onze professionele aanpak.
+        </p>
+        <p>
+          We vinden het belangrijk om niet alleen een oplossing te bieden, maar ook mee te denken met onze klanten. Elke
+          situatie is anders en daarom zoeken we steeds naar een oplossing die veilig, duurzaam en passend is voor uw
+          situatie.
+        </p>
+        <p>
+          Locking Solutions is gevestigd in {business.city} en actief in heel België. In ons eigen{' '}
+          <a href="/diensten/atelier">atelier</a> herstellen en restaureren we sloten en maken we sleutels bij.
+        </p>
+        <p class="sign">
+          <strong>{business.owner}</strong><br />
+          <span>{business.ownerRole}</span>
+        </p>
+      </div>
+      <Keyhole src={robby} position="40% 15%" alt="Robby Adams, zaakvoerder en technieker van Locking Solutions, gehurkt op een bospad" />
+    </div>
+  </section>
+
+  <section class="section values-wrap">
+    <div class="wrap">
+      <h2>Kwaliteit, service en vertrouwen.</h2>
+      <ol class="values">
+        {
+          values.map((v) => (
+            <li class="reveal">
+              <h3>{v.k}</h3>
+              <p>{v.t}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CallCta />
+</Base>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  .big {
+    font-family: var(--font-head);
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  .sign {
+    margin-top: 32px;
+    padding-left: 20px;
+    border-left: 3px solid var(--blue);
+  }
+  .sign span {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mute-light);
+  }
+  .values-wrap {
+    background: var(--paper-2);
+  }
+  .values {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 2px solid var(--ink);
+  }
+  .values li {
+    padding: 28px 28px 8px 0;
+  }
+  .values li + li {
+    padding-left: 28px;
+    border-left: 1px solid var(--line-light);
+  }
+  .values h3 {
+    font-size: 1.6rem;
+  }
+  @media (max-width: 860px) {
+    .story,
+    .values {
+      grid-template-columns: 1fr;
+    }
+    .story > :global(.keyhole) {
+      order: -1;
+      max-width: 420px;
+    }
+    .values li + li {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid var(--line-light);
+    }
+  }
+</style>

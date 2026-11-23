@@ -1,0 +1,40 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import KeyEdge from './KeyEdge.astro';
+import HeroMark from './HeroMark.astro';
+interface Props {
+  crumbs: { name: string; path?: string }[];
+  title: string;
+  lede?: string;
+}
+const { crumbs, title, lede } = Astro.props;
+---
+
+<section class="page-hero dark">
+  <HeroMark />
+  <div class="wrap inner">
+    <Breadcrumbs items={crumbs} />
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+<KeyEdge color="paper" />
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(40px, 7vw, 96px) clamp(40px, 6vw, 72px);
+  }
+  .inner {
+    position: relative;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+    max-width: 18ch;
+  }
+  .lede {
+    margin-top: 8px;
+  }
+</style>

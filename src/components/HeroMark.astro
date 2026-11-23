@@ -1,0 +1,47 @@
+---
+// Groot, bijgesneden huisje met sleutelgat uit het logo als achtergrond van
+// de donkere hero's. Dunne lijnen, net zichtbaar; het sleutelgat in het blauw.
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['mark', cls]} viewBox="0 0 64 56" fill="none" aria-hidden="true" focusable="false">
+  <path class="house" d="M3 27 32 4l29 23M41 11V6h6v10M10 22v30h44V22" />
+  <path class="hole" d="M32 22a7 7 0 0 0-4.2 12.6L26 46h12l-1.8-11.4A7 7 0 0 0 32 22Z" />
+</svg>
+
+<style>
+  .mark {
+    position: absolute;
+    right: -6vw;
+    bottom: -18%;
+    width: min(62vw, 760px);
+    height: auto;
+    pointer-events: none;
+  }
+  path {
+    stroke-width: 0.35;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .house {
+    stroke: rgb(255 255 255 / 0.12);
+    stroke-width: 1.5px;
+  }
+  .hole {
+    stroke: var(--blue);
+    stroke-width: 1.5px;
+    opacity: 0.45;
+  }
+  @media (max-width: 760px) {
+    .mark {
+      width: 120vw;
+      right: -40vw;
+      bottom: -10%;
+      opacity: 0.6;
+    }
+  }
+</style>

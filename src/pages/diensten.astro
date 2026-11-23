@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceTag from '../components/ServiceTag.astro';
+import CallCta from '../components/CallCta.astro';
+import { services } from '../data/services';
+import { breadcrumbs } from '../data/schema';
+
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Diensten' }];
+const urgent = services.filter((s) => s.urgent);
+const other = services.filter((s) => !s.urgent);
+---
+
+<Base
+  title="Diensten: deur openen, sloten en meer"
+  description="Alle diensten van Locking Solutions: deuren openen 24/7, herstelling na inbraak, sloten en cilinders, ramen, elektrische sloten, automatisatie en parlofonie."
+  jsonLd={[breadcrumbs(crumbs)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    title="Uw specialist in toegang en beveiliging."
+    lede="Van een dichtgevallen deur midden in de nacht tot een poort die op afstand opengaat. Kies hieronder de dienst die bij uw situatie past."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="group">
+        <div class="group-head">
+          <h2>Dag en nacht, 7 dagen op 7</h2>
+          <p class="mute">Voor deze interventies is onze wachtdienst 24/7 bereikbaar.</p>
+        </div>
+        <ul class="tags">
+          {urgent.map((s) => <ServiceTag service={s} index={services.indexOf(s)} tone="dark" />)}
+        </ul>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <h2>Plaatsen, herstellen en beveiligen</h2>
+          <p class="mute">Van maandag tot vrijdag tussen 8 en 18 uur, of in overleg.</p>
+        </div>
+        <ul class="tags">
+          {other.map((s) => <ServiceTag service={s} index={services.indexOf(s)} />)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CallCta />
+</Base>
+
+<style>
+  .group + .group {
+    margin-top: clamp(64px, 9vw, 112px);
+  }
+  .group-head {
+    margin-bottom: 32px;
+    max-width: 60ch;
+  }
+  .tags {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+  }
+</style>

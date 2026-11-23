@@ -1,0 +1,215 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/diensten', label: 'Diensten' },
+  { href: '/over-ons', label: 'Over ons' },
+  { href: '/contact', label: 'Contact' },
+];
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="header dark">
+  <div class="wrap bar">
+    <a href="/" class="home" aria-label="Locking Solutions, naar de startpagina">
+      <Logo />
+    </a>
+
+    <nav id="menu" class="nav" aria-label="Hoofdmenu">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="btn btn-blue call" href={business.phoneHref} aria-label={`Bel ${business.phoneDisplay}, dag en nacht`}>
+      <Icon name="phone" />
+      <span class="call-text"><span class="tag">24/7</span> {business.phoneDisplay}</span>
+    </a>
+
+    <button class="toggle" aria-expanded="false" aria-controls="menu">
+      <span class="sr-only">Menu</span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.toggle');
+  const menu = document.getElementById('menu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('open', !open);
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line-dark);
+    background: rgb(10 10 11 / 0.88);
+    backdrop-filter: blur(12px);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 76px;
+  }
+  .home {
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .nav ul {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav a {
+    display: block;
+    padding: 10px 14px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.98rem;
+    border-radius: 999px;
+    position: relative;
+    transition: background-color 0.2s var(--ease);
+  }
+  .nav a:hover {
+    background: var(--ink-3);
+  }
+  .nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 4px;
+    height: 2px;
+    background: var(--blue);
+  }
+  .call {
+    min-height: 46px;
+    padding-inline: 1.1rem;
+    font-size: 0.95rem;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background: var(--ink);
+    color: var(--blue);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+  .toggle {
+    display: none;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line-dark);
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    place-items: center;
+  }
+  .bars,
+  .bars::before,
+  .bars::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.25s var(--ease);
+  }
+  .bars {
+    position: relative;
+  }
+  .bars::before,
+  .bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .bars::before {
+    top: -6px;
+  }
+  .bars::after {
+    top: 6px;
+  }
+  .toggle[aria-expanded='true'] .bars {
+    background: transparent;
+  }
+  .toggle[aria-expanded='true'] .bars::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .toggle[aria-expanded='true'] .bars::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (max-width: 860px) {
+    .bar {
+      gap: 10px;
+      min-height: 68px;
+    }
+    .toggle {
+      display: grid;
+    }
+    .call-text {
+      display: none;
+    }
+    .call {
+      width: 46px;
+      padding: 0;
+      justify-content: center;
+    }
+    .nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--ink);
+      border-bottom: 1px solid var(--line-dark);
+      display: none;
+    }
+    .nav.open {
+      display: block;
+    }
+    .nav ul {
+      flex-direction: column;
+      padding: 8px var(--gutter) 20px;
+    }
+    .nav a {
+      font-size: 1.4rem;
+      font-family: var(--font-head);
+      padding: 14px 0;
+      border-radius: 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .nav a:hover {
+      background: none;
+      color: var(--blue);
+    }
+    .nav a[aria-current='page']::after {
+      display: none;
+    }
+    .nav a[aria-current='page'] {
+      color: var(--blue);
+    }
+  }
+</style>

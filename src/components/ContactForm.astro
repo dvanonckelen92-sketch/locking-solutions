@@ -1,0 +1,188 @@
+---
+import Icon from './Icon.astro';
+
+// Netlify Forms: Netlify vindt dit formulier bij de deploy in de gebouwde HTML
+// (data-netlify + name) en mailt inzendingen door. Instellen van het
+// ontvangstadres gebeurt in Netlify: Site configuration > Forms > Form notifications.
+---
+
+<div class="wrap-form">
+  <div class="intro">
+    <h2>Stuur ons een bericht</h2>
+    <p class="mute">Voor een vraag, een offerte of een afspraak. We antwoorden per mail of telefoon.</p>
+  </div>
+  <form
+    class="form"
+    name="contact"
+    method="POST"
+    action="/bedankt"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    data-form
+  >
+    <input type="hidden" name="form-name" value="contact" />
+    <div class="row">
+      <label>
+        <span>Naam</span>
+        <input name="naam" autocomplete="name" required />
+      </label>
+      <label>
+        <span>Telefoon <em>(optioneel)</em></span>
+        <input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" />
+      </label>
+    </div>
+    <label>
+      <span>E-mail</span>
+      <input name="email" type="email" autocomplete="email" spellcheck="false" required />
+    </label>
+    <label>
+      <span>Uw vraag</span>
+      <textarea name="bericht" rows="5" required></textarea>
+    </label>
+    {/* honeypot tegen spam: onzichtbaar voor bezoekers, bots vullen het in */}
+    <p class="hp" aria-hidden="true">
+      <label>Laat dit leeg <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+    <p class="note">
+      We gebruiken uw gegevens alleen om uw vraag te beantwoorden. Meer in de <a href="/privacy">privacyverklaring</a>.
+    </p>
+    <div class="actions">
+      <button class="btn btn-blue" type="submit">
+        Verstuur <Icon name="arrow" />
+      </button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="urgent">Dringend, bijvoorbeeld buitengesloten? Bel dan rechtstreeks, dat is het snelst.</p>
+  </form>
+</div>
+
+<script>
+  // Versturen zonder te herladen. Zonder JavaScript post het formulier gewoon
+  // naar Netlify en komt de bezoeker op /bedankt terecht.
+  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector('.status')!;
+      const button = form.querySelector('button')!;
+      button.disabled = true;
+      status.textContent = 'Bezig met versturen…';
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+        });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = 'Bedankt, uw bericht is verstuurd. We nemen zo snel mogelijk contact op.';
+      } catch {
+        status.textContent = 'Versturen lukte niet. Bel of mail ons gerust rechtstreeks.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .wrap-form {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(32px, 6vw, 88px);
+    margin-top: clamp(56px, 8vw, 96px);
+    padding-top: clamp(40px, 6vw, 64px);
+    border-top: 2px solid var(--ink);
+  }
+  .intro h2 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+  }
+  @media (max-width: 860px) {
+    .wrap-form {
+      grid-template-columns: 1fr;
+    }
+  }
+  .form {
+    display: grid;
+    gap: 18px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  label {
+    display: grid;
+    gap: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--mute-light);
+  }
+  input,
+  textarea {
+    font: inherit;
+    font-weight: 400;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--line-light);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color 0.2s var(--ease);
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:hover,
+  textarea:hover {
+    border-color: rgb(10 10 11 / 0.4);
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--blue);
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .note,
+  .urgent {
+    font-size: 0.9rem;
+    color: var(--mute-light);
+    margin: 0;
+  }
+  .note a {
+    text-decoration-color: var(--blue);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .actions button {
+    cursor: pointer;
+  }
+  .actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .status {
+    margin: 0;
+    font-weight: 500;
+  }
+  @media (max-width: 560px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

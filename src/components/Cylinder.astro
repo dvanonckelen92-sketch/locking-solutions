@@ -1,0 +1,284 @@
+---
+// Doorsnede van een cilinderslot (pin tumbler). Bij het laden schuift de
+// sleutel erin en lijnen de pinnen uit op de breuklijn (blauw): dan pas
+// draait een slot. Bij prefers-reduced-motion staat het meteen open.
+const shear = 150;
+const pins = [
+  { x: 120, key: 34, drop: 16 },
+  { x: 190, key: 22, drop: 26 },
+  { x: 260, key: 40, drop: 12 },
+  { x: 330, key: 28, drop: 22 },
+  { x: 400, key: 46, drop: 10 },
+];
+const peak = 160;
+const spring = (x: number) => {
+  const top = 58;
+  const bottom = shear - 40;
+  const n = 7;
+  const seg = (bottom - top) / n;
+  let d = `M${x} ${top}`;
+  for (let i = 0; i < n; i++) d += ` L${x + (i % 2 ? -8 : 8)} ${top + seg * (i + 0.5)}`;
+  return d + ` L${x} ${bottom}`;
+};
+let keyPath = `M10 ${peak}`;
+pins.forEach((p) => {
+  const y = shear + p.key;
+  keyPath += ` L${p.x - 24} ${peak} L${p.x - 7} ${y} L${p.x + 7} ${y} L${p.x + 24} ${peak}`;
+});
+keyPath += ` L438 ${peak} L462 196 L438 232 L10 232 Z`;
+---
+
+<figure class="cyl" data-cyl>
+  <svg viewBox="-92 40 650 250" role="img" aria-labelledby="cyl-title">
+    <title id="cyl-title">Doorsnede van een cilinderslot: de sleutel lijnt de pinnen uit op de breuklijn</title>
+
+    <!-- maatlijnen in bouwtekening-stijl -->
+    <g class="dim">
+      <path d="M40 270 H480 M40 264 v12 M480 264 v12" />
+      <text x="260" y="284" text-anchor="middle">Ø 30 MM · PROFIELCILINDER</text>
+      <path d="M492 50 V240 M486 50 h12 M486 240 h12" />
+    </g>
+
+    <!-- huis van de cilinder -->
+    <rect class="body" x="40" y="44" width="440" height="206" rx="22" />
+    <!-- rotor (plug) -->
+    <rect class="plug" x="56" y={shear} width="414" height="88" rx="16" />
+
+    <!-- pinkamers -->
+    {pins.map((p) => <rect class="chamber" x={p.x - 14} y="54" width="28" height={shear - 54 + 52} rx="4" />)}
+
+    <!-- sleutel -->
+    <g class="key">
+      <rect class="bow" x="-88" y="148" width="92" height="96" rx="30" />
+      <circle class="bow-hole" cx="-52" cy="196" r="14" />
+      <path class="blade" d={keyPath} />
+    </g>
+
+    <!-- veren en pinnen -->
+    {
+      pins.map((p, i) => (
+        <g style={`--drop:${p.drop}px; --s:${(52 + p.drop) / 52}; --i:${i}`}>
+          <path class="spring" d={spring(p.x)} />
+          <g class="stack">
+            <rect class="driver" x={p.x - 10} y={shear - 40} width="20" height="40" rx="3" />
+            <path
+              class="keypin"
+              d={`M${p.x - 10} ${shear + 2} h20 v${p.key - 8} l-10 6 l-10 -6 Z`}
+            />
+          </g>
+        </g>
+      ))
+    }
+
+    <!-- de breuklijn -->
+    <line class="shear" x1="30" x2="490" y1={shear} y2={shear} />
+    <text class="shear-label" x="500" y={shear + 3}>BREUKLIJN</text>
+  </svg>
+
+  <figcaption>
+    <span class="state">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="words">
+        <span class="locked">Vergrendeld</span>
+        <span class="open">Ontgrendeld</span>
+      </span>
+    </span>
+    <button type="button" class="replay" data-replay>Opnieuw</button>
+  </figcaption>
+</figure>
+
+<script>
+  // Opnieuw afspelen: door de elementen te klonen starten de CSS-animaties opnieuw.
+  document.querySelectorAll<HTMLElement>('[data-cyl]').forEach((el) => {
+    el.querySelector('[data-replay]')?.addEventListener('click', () => {
+      el.querySelectorAll('svg, .state').forEach((node) => node.replaceWith(node.cloneNode(true)));
+    });
+  });
+</script>
+
+<style>
+  .cyl {
+    margin: 0;
+    position: relative;
+  }
+  svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .dim path {
+    stroke: var(--line-dark);
+    fill: none;
+  }
+  .dim text,
+  .shear-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    fill: rgb(255 255 255 / 0.45);
+  }
+  .body {
+    fill: var(--ink-2);
+    stroke: rgb(255 255 255 / 0.5);
+    stroke-width: 1.5;
+  }
+  .plug {
+    fill: var(--ink-3);
+    stroke: rgb(255 255 255 / 0.35);
+    stroke-width: 1.5;
+  }
+  .chamber {
+    fill: var(--ink);
+    stroke: rgb(255 255 255 / 0.18);
+  }
+  .spring {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.55);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transform-box: fill-box;
+    transform-origin: top;
+  }
+  .driver {
+    fill: var(--paper);
+  }
+  .keypin {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+  .blade,
+  .bow {
+    fill: rgb(255 255 255 / 0.08);
+    stroke: var(--paper);
+    stroke-width: 1.5;
+  }
+  .bow-hole {
+    fill: var(--ink);
+    stroke: var(--paper);
+    stroke-width: 1.5;
+  }
+  .shear {
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+  }
+  .shear-label {
+    fill: var(--blue);
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 4px rgb(5 193 237 / 0.2);
+  }
+  .words {
+    display: inline-grid;
+  }
+  .words > span {
+    grid-area: 1 / 1;
+  }
+  .locked {
+    opacity: 0;
+  }
+  .replay {
+    font: inherit;
+    color: var(--mute-dark);
+    background: none;
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    min-height: 40px;
+  }
+  .replay:hover {
+    color: var(--paper);
+    border-color: var(--paper);
+  }
+
+  /* Animatie bij het laden; de knop speelt ze opnieuw af */
+  @media (prefers-reduced-motion: no-preference) {
+    .key {
+      animation: key-in 1s var(--ease) 0.3s both;
+    }
+    .stack {
+      animation: pin-up 0.55s cubic-bezier(0.34, 1.5, 0.5, 1) both;
+      animation-delay: calc(1.05s + var(--i) * 0.09s);
+    }
+    .spring {
+      animation: spring-up 0.55s cubic-bezier(0.34, 1.5, 0.5, 1) both;
+      animation-delay: calc(1.05s + var(--i) * 0.09s);
+    }
+    .shear {
+      animation: shear-on 0.6s ease 1.7s both;
+    }
+    .dot {
+      animation: dot-on 0.4s ease 1.7s both;
+    }
+    .locked {
+      animation: swap-out 0.2s linear 1.7s both;
+    }
+    .open {
+      animation: fade-out 0.2s linear 1.7s both;
+    }
+  }
+
+  @keyframes key-in {
+    from {
+      transform: translateX(-240px);
+      opacity: 0;
+    }
+  }
+  @keyframes pin-up {
+    from {
+      transform: translateY(var(--drop));
+    }
+  }
+  @keyframes spring-up {
+    from {
+      transform: scaleY(var(--s));
+    }
+  }
+  @keyframes shear-on {
+    from {
+      stroke: rgb(255 255 255 / 0.3);
+      stroke-dasharray: 2 8;
+    }
+  }
+  @keyframes dot-on {
+    from {
+      background: #888;
+      box-shadow: 0 0 0 4px rgb(255 255 255 / 0.08);
+    }
+  }
+  @keyframes swap-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

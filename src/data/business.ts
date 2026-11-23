@@ -1,0 +1,25 @@
+// Eén bron voor naam, adres en telefoon (NAP). Deze gegevens moeten identiek
+// zijn aan het Google Bedrijfsprofiel.
+export const business = {
+  name: 'Locking Solutions',
+  owner: 'Robby Adams',
+  ownerRole: 'Zaakvoerder & technieker',
+  phoneDisplay: '+32 494 48 66 70',
+  phoneHref: 'tel:+32494486670',
+  email: 'info@lockingsolutions.be',
+  street: 'Breedpadstraat 44',
+  postalCode: '3870',
+  city: 'Heers',
+  country: 'BE',
+  vat: 'BE 1003 409 075',
+  url: 'https://lockingsolutions.be',
+  hours: { label: 'Ma–Vr', opens: '08:00', closes: '18:00' },
+  mapsHref:
+    'https://www.google.com/maps/search/?api=1&query=Breedpadstraat+44%2C+3870+Heers',
+} as const;
+
+/** Hosting en formulieren via Netlify (staat ook in de privacyverklaring). */
+export const host = { name: 'Netlify', privacyUrl: 'https://www.netlify.com/privacy/' };
+
+/** Credit van de webdesigner in de footer. */
+export const credit = { name: 'Coop Consult', url: 'https://coopconsult.be' };

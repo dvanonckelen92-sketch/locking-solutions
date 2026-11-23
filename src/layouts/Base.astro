@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { business } from '../data/business';
+import van from '../assets/bestelwagen-locking-solutions.jpg';
+
+interface Props {
+  /** Paginatitel zonder merk; het merksuffix wordt toegevoegd */
+  title: string;
+  /** Zet op true als de title het merk al bevat */
+  fullTitle?: boolean;
+  description: string;
+  jsonLd?: object[];
+  ogImage?: ImageMetadata;
+}
+
+const { title, fullTitle = false, description, jsonLd = [], ogImage = van } = Astro.props;
+const pageTitle = fullTitle ? title : `${title} | ${business.name}`;
+const pathname = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '');
+const canonical = new URL(pathname === '' ? '/' : pathname, Astro.site).href;
+const og = await getImage({ src: ogImage, width: 1200, format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0a0a0b" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_BE" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <slot name="head" />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#inhoud">Naar de inhoud</a>
+    <Header />
+    <main id="inhoud">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
