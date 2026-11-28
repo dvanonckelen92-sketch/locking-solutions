@@ -1,40 +1,27 @@
 ---
-// Logo van Locking Solutions, nagetekend als SVG: huisje met sleutelgat.
+// Logo van Locking Solutions: huisje met sleutelgat en woordmerk.
+// Het transparante logo dient als masker, zodat het de tekstkleur van de
+// omgeving overneemt (licht op de donkere header en footer).
 interface Props {
   class?: string;
 }
 const { class: cls } = Astro.props;
 ---
 
-<span class:list={['logo', cls]}>
-  <svg viewBox="0 0 64 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 27 32 4l29 23" />
-    <path d="M41 11V6h6v10" />
-    <path d="M10 22v30h44V22" />
-    <path class="keyhole" d="M32 22a7 7 0 0 0-4.2 12.6L26 46h12l-1.8-11.4A7 7 0 0 0 32 22Z" />
-  </svg>
-  <span class="word" translate="no">Locking<br />Solutions</span>
-</span>
+<span class:list={['logo', cls]} role="img" aria-label="Locking Solutions"></span>
 
 <style>
   .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
+    display: inline-block;
+    width: 150px;
+    aspect-ratio: 720 / 237;
+    background-color: currentColor;
+    -webkit-mask: url('/logo-mark.png') center / contain no-repeat;
+    mask: url('/logo-mark.png') center / contain no-repeat;
   }
-  svg {
-    width: 44px;
-    height: auto;
-  }
-  .keyhole {
-    stroke: var(--blue);
-  }
-  .word {
-    font-family: var(--font-head);
-    font-weight: 500;
-    font-size: 0.82rem;
-    line-height: 1.1;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+  @media (max-width: 420px) {
+    .logo {
+      width: 128px;
+    }
   }
 </style>

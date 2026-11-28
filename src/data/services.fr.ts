@@ -8,14 +8,8 @@ import raambeslag from '../assets/raambeslag-oud-en-nieuw.jpg';
 import valdorpel from '../assets/valdorpel-onder-deur.jpg';
 import deurkruk from '../assets/deurkruk-met-sleutels.jpg';
 import domTapkeyPro from '../assets/dom/dom-tapkey-pro-cilinder.webp';
-import domEniqPro from '../assets/dom/dom-eniq-pro-cilinder.webp';
-import domElsPro from '../assets/dom/dom-els-pro-cilinder.webp';
 import domTapkeyGuard from '../assets/dom/dom-tapkey-guard.webp';
 import domTapkeyGuardS from '../assets/dom/dom-tapkey-guard-s.webp';
-import domEniqGuard from '../assets/dom/dom-eniq-guard.webp';
-import domEniqGuardS from '../assets/dom/dom-eniq-guard-s.webp';
-import domEasykeySlim from '../assets/dom/dom-easykey-slim.webp';
-import domEasykeyAdapt from '../assets/dom/dom-easykey-adapt.webp';
 import { openingRates, ratesFor } from './business';
 
 const [rDag, rAvond, rNacht] = ratesFor('fr');
@@ -358,7 +352,7 @@ export const servicesFr: Service[] = [
         list: [
           'Cylindres à bouton digitaux, aussi en version Pro contrôlée des deux côtés',
           'Demi-cylindres digitaux',
-          'Garnitures digitales pour Tapkey et ENiQ, et avec clavier à code (DOM EasyKey)',
+          'Garnitures digitales pour portes intérieures et extérieures (DOM Tapkey Guard et Guard S)',
           'Lecteurs muraux (Access Manager et Hisec)',
           'Cadenas',
           'Serrures de casier (DOM Tapkey LoQ)',
@@ -374,9 +368,9 @@ export const servicesFr: Service[] = [
     related: ['elektrische-sloten', 'sloten-en-cilinders'],
     productGroups: [
       {
-        h2: 'Cylindres digitaux DOM',
+        h2: 'Cylindre digital DOM',
         intro:
-          'Un cylindre digital remplace le cylindre classique de votre serrure. Plus besoin de clé : la porte s’ouvre avec votre smartphone ou un badge. DOM propose trois cylindres digitaux, chacun pour son propre système.',
+          'Un cylindre digital remplace le cylindre classique de votre serrure. Plus besoin de clé : la porte s’ouvre avec votre smartphone ou un badge. Vous le gérez dans la même app Tapkey que vos autres serrures.',
         items: [
           {
             name: 'DOM Tapkey Pro',
@@ -390,38 +384,16 @@ export const servicesFr: Service[] = [
             image: domTapkeyPro,
             alt: 'Cylindre à bouton digital DOM Tapkey Pro en inox avec anneau lumineux vert et logo Tapkey',
           },
-          {
-            name: 'DOM ENiQ Pro',
-            text: 'Le cylindre du système ENiQ, géré avec le logiciel ou l’app ENiQ.',
-            points: [
-              'S’ouvre avec des badges et cartes Mifare, dont DESFire',
-              'Programmation par logiciel, carte maîtresse ou clé USB',
-              'Besoin plus tard de fonctions en ligne ? Inutile de remplacer le cylindre',
-            ],
-            image: domEniqPro,
-            alt: 'Cylindre à bouton digital DOM ENiQ Pro en inox avec logo DOM sur le bouton de lecture',
-          },
-          {
-            name: 'DOM ELS Pro',
-            text: 'Le cylindre du système ELS, qui fonctionne avec des badges 125 kHz.',
-            points: [
-              'S’ouvre avec des badges RFID 125 kHz, comme Hitag et EM',
-              'Programmation par logiciel, carte maîtresse, carte de programmation ou clé USB',
-              'Connexion sans fil possible par radio (868 MHz)',
-            ],
-            image: domElsPro,
-            alt: 'Cylindre à bouton digital DOM ELS Pro en inox avec anneau lumineux vert',
-          },
         ],
         shared:
-          'Les trois conviennent aux portes anti-effraction (SKG3), coupe-feu (T90) et extérieures (IP65). Ils existent en demi-cylindre et double cylindre, et en version pour portes en verre. La pile se remplace par l’extérieur, et il existe quatre finitions : inox, noir, blanc et laiton poli.',
+          'Le Tapkey Pro convient aux portes anti-effraction (SKG3), coupe-feu (T90) et extérieures (IP65). Il existe en demi-cylindre et double cylindre, et en version pour portes en verre. La pile se remplace par l’extérieur, et il existe quatre finitions : inox, noir, blanc et laiton poli.',
         credit: 'Photos produits : DOM Security',
       },
       {
         h2: 'Garnitures digitales DOM',
         layout: 'grid',
         intro:
-          'Avec une garniture digitale, le lecteur est intégré dans la garniture, au-dessus de la poignée. La serrure de la porte reste en place, et les trous de fixation existants peuvent souvent être réutilisés. Il existe des garnitures pour Tapkey, pour ENiQ et avec clavier à code.',
+          'Avec une garniture digitale, le lecteur est intégré dans la garniture, au-dessus de la poignée. La serrure de la porte reste en place, et les trous de fixation existants peuvent souvent être réutilisés. Il existe une version pour portes intérieures et une pour portes extérieures.',
         items: [
           {
             name: 'DOM Tapkey Guard',
@@ -446,52 +418,6 @@ export const servicesFr: Service[] = [
             ],
             image: domTapkeyGuardS,
             alt: 'Garniture digitale extérieure DOM Tapkey Guard S noire avec lecteur intégré et poignée',
-          },
-          {
-            name: 'DOM ENiQ Guard',
-            text: 'Garniture digitale du système ENiQ, gérée avec l’app ou le logiciel ENiQ.',
-            points: [
-              'Pas de nouveaux trous : l’ancienne garniture est retirée, la Guard prend sa place',
-              'S’ouvre avec des badges Mifare ou Legic, ou avec le smartphone',
-              'Fonctionne avec les autres produits ENiQ, comme le cylindre ENiQ Pro',
-              'Disponible en 3 couleurs',
-            ],
-            image: domEniqGuard,
-            alt: 'Garniture digitale DOM ENiQ Guard noire avec LED vertes et poignée',
-          },
-          {
-            name: 'DOM ENiQ Guard S',
-            text: 'La version extérieure de l’ENiQ Guard, pour portes extérieures.',
-            points: [
-              'Garniture de sécurité ES1, classe de résistance 2 selon EN 16867, avec protection anti-perçage',
-              'Étanche à la poussière et à l’eau (IP66)',
-              'Version étroite pour portes à profilés, large pour couvrir d’anciens trous',
-            ],
-            image: domEniqGuardS,
-            alt: 'Garniture digitale extérieure DOM ENiQ Guard S noire avec LED vertes et poignée',
-          },
-          {
-            name: 'DOM EasyKey Slim',
-            text: 'Garniture avec clavier : la porte s’ouvre avec un code chiffré, sans badge ni clé.',
-            points: [
-              'Jusqu’à 150 codes utilisateur de 4 à 6 chiffres',
-              'Touches en braille',
-              'Bloquée 1 minute après 5 codes erronés',
-              'Ouverture de secours avec une clé mécanique',
-            ],
-            image: domEasykeySlim,
-            alt: 'Garniture électronique DOM EasyKey Slim avec touches chiffrées, braille et poignée',
-          },
-          {
-            name: 'DOM EasyKey Adapt',
-            text: 'Le même clavier que la Slim, avec lequel vous pouvez garder le cylindre existant.',
-            points: [
-              'S’adapte à presque toutes les serrures encastrées',
-              'Accès libre : la porte reste ouverte temporairement sans code',
-              'La pile dure jusqu’à 3 ans et prévient quand elle est presque vide',
-            ],
-            image: domEasykeyAdapt,
-            alt: 'Garniture électronique DOM EasyKey Adapt avec touches chiffrées et poignée',
           },
         ],
         credit: 'Photos produits : DOM Security',
@@ -529,8 +455,8 @@ export const servicesFr: Service[] = [
       'Un ferme-porte fait en sorte qu’une porte se referme d’elle-même, de façon contrôlée. Locking Solutions place, règle et répare des ferme-portes mécaniques et motorisés.',
     image: {
       src: valdorpel,
-      alt: 'Porte intérieure blanche avec un seuil automatique contre les courants d’air en bas de la porte',
-      caption: 'Seuil automatique au bas d’une porte intérieure',
+      alt: 'Porte extérieure blanche avec un seuil automatique contre les courants d’air en bas de la porte, vue de l’intérieur',
+      caption: 'Seuil automatique au bas d’une porte extérieure',
     },
     sections: [
       {
