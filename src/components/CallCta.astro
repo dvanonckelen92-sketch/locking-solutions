@@ -1,5 +1,5 @@
 ---
-import Dial from './Dial.astro';
+import Dial3D from './Dial3D.astro';
 import Icon from './Icon.astro';
 import KeyEdge from './KeyEdge.astro';
 import { business } from '../data/business';
@@ -35,7 +35,7 @@ const { title = defaults.title, text = defaults.text } = Astro.props;
         <a class="btn btn-ghost" href={`mailto:${business.email}`}><Icon name="mail" /> {business.email}</a>
       </div>
     </div>
-    <Dial />
+    <Dial3D />
   </div>
 </section>
 
@@ -46,7 +46,7 @@ const { title = defaults.title, text = defaults.text } = Astro.props;
     align-items: center;
     gap: 48px;
   }
-  .inner > :global(.dial) {
+  .inner > :global(.dial3d) {
     justify-self: center;
   }
   .actions {

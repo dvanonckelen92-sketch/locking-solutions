@@ -1,0 +1,89 @@
+---
+// 24/7-draaischijf in 3D. De 2D-versie (Dial) staat er meteen; pas als de schijf
+// bijna in beeld komt, wordt three.js geladen en vervangt de 3D-versie de tekening.
+// Zonder WebGL, bij databesparing of een trage verbinding blijft de 2D-versie.
+import Dial from './Dial.astro';
+import { getLang, ui } from '../i18n';
+const label = ui[getLang(Astro.url)].dialLabel;
+---
+
+<div class="dial3d" data-dial3d data-label={label}>
+  <div class="fallback"><Dial /></div>
+  <div class="stage" data-stage aria-hidden="true"></div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dial3d]').forEach((root) => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const slow = !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType ?? ''));
+    let webgl = false;
+    try {
+      const c = document.createElement('canvas');
+      webgl = !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      webgl = false;
+    }
+    if (slow || !webgl) return;
+
+    const io = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        try {
+          const { mountDial } = await import('../scripts/dial3d');
+          const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+          await mountDial(stage, {
+            label: root.dataset.label ?? '',
+            reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+            interactive: matchMedia('(pointer: fine)').matches,
+          });
+          root.classList.add('is-3d');
+        } catch (err) {
+          console.warn('3D-draaischijf niet geladen, 2D-versie blijft staan', err);
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    io.observe(root);
+  });
+</script>
+
+<style>
+  .dial3d {
+    position: relative;
+    width: min(380px, 84vw);
+    aspect-ratio: 1;
+  }
+  .fallback {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+  }
+  .stage {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .stage :global(canvas) {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    cursor: grab;
+  }
+  .stage :global(canvas:active) {
+    cursor: grabbing;
+  }
+  .fallback {
+    transition: opacity 0.5s ease;
+  }
+  .is-3d .fallback {
+    opacity: 0;
+  }
+  .is-3d .stage {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.5s ease;
+  }
+</style>
