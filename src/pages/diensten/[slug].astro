@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import ServiceTag from '../../components/ServiceTag.astro';
 import CallCta from '../../components/CallCta.astro';
 import Icon from '../../components/Icon.astro';
+import Rates from '../../components/Rates.astro';
 import { business } from '../../data/business';
 import { services, getService, type Service } from '../../data/services';
 import { breadcrumbs, serviceSchema } from '../../data/schema';
@@ -27,7 +28,7 @@ const related = service.related.map(getService);
   title={service.seoTitle}
   description={service.description}
   ogImage={service.image?.src}
-  jsonLd={[serviceSchema(service.name, service.description, path), breadcrumbs(crumbs)]}
+  jsonLd={[serviceSchema(service.name, service.description, path, service.slug === 'deur-openen'), breadcrumbs(crumbs)]}
 >
   <PageHero crumbs={crumbs} title={service.h1} lede={service.intro}>
     <div class="actions">
@@ -39,6 +40,15 @@ const related = service.related.map(getService);
   <section class="section">
     <div class="wrap layout">
       <article class="prose">
+        {
+          service.slug === 'deur-openen' && (
+            <section class="block reveal" id="tarieven">
+              <h2>Wat kost een deur openen?</h2>
+              <p>Vaste prijzen voor het eerste uur, afhankelijk van wanneer u belt.</p>
+              <Rates />
+            </section>
+          )
+        }
         {
           service.sections.map((s) => (
             <section class="block reveal">
@@ -186,20 +196,20 @@ const related = service.related.map(getService);
     font-size: 0.76rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--blue-ink);
     margin-bottom: 8px;
   }
   .phone {
     display: block;
     font-family: var(--font-head);
     font-size: 1.8rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
     text-decoration: none;
     margin-bottom: 18px;
   }
   .phone:hover {
-    color: var(--blue);
+    color: var(--blue-ink);
   }
   dl {
     display: grid;

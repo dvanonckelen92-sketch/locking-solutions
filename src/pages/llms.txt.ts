@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { business } from '../data/business';
+import { business, openingRates } from '../data/business';
 import { services } from '../data/services';
 
 // Korte, feitelijke samenvatting van de site voor taalmodellen.
@@ -18,6 +18,14 @@ export const GET: APIRoute = () => {
     '## Diensten',
     '',
     ...services.map((s) => `- [${s.name}](${business.url}/diensten/${s.slug}): ${s.short}`),
+    '',
+    '## Tarieven deur openen',
+    '',
+    'Prijs voor het eerste uur, exclusief btw:',
+    '',
+    ...openingRates.periods.map((p) => `- ${p.label} (${p.when}): € ${p.price}`),
+    '',
+    `Binnen ${openingRates.radiusKm} km rond ${business.city} zonder verplaatsingskosten, daarbuiten met verplaatsingskosten. Na de interventie kan de deur altijd minstens met een tijdelijk slot weer afgesloten worden. Btw: 6% voor een privéwoning ouder dan 10 jaar, 21% voor een woning jonger dan 10 jaar.`,
     '',
     '## Meer',
     '',

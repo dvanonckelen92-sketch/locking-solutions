@@ -1,21 +1,27 @@
-@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/plus-jakarta-sans';
 @import '@fontsource-variable/inter';
 
 :root {
-  --ink: #0a0a0b;
-  --ink-2: #141416;
-  --ink-3: #1d1e20;
-  --paper: #fafafa;
-  --paper-2: #efefef;
-  --line-dark: rgb(255 255 255 / 0.14);
-  --line-light: rgb(10 10 11 / 0.14);
-  --mute-dark: rgb(255 255 255 / 0.66);
-  --mute-light: rgb(10 10 11 / 0.68);
-  /* Het blauw van Locking Solutions: de "breuklijn" van het slot */
-  --blue: #05c1ed;
-  --blue-ink: #04566a; /* blauw dat leesbaar is als tekst op wit */
+  /* Vaste merkkleuren */
+  --antraciet: #1f2529;
+  --sand: #e8dfd5;
+  --sand-2: #f2ece5; /* kaart op zand */
+  --sand-3: #dcd1c3; /* hover op zand */
 
-  --font-head: 'Space Grotesk Variable', system-ui, sans-serif;
+  --ink: var(--antraciet); /* tekst */
+  --ink-2: #272e33;
+  --ink-3: #30383e;
+  --paper: #fbf9f6;
+  --paper-2: #f3eee8;
+  --line-dark: rgb(255 255 255 / 0.14);
+  --line-light: rgb(31 37 41 / 0.14);
+  --mute-dark: rgb(255 255 255 / 0.66);
+  --mute-light: rgb(31 37 41 / 0.72);
+  /* Het blauw van Locking Solutions: de "breuklijn" van het slot */
+  --blue: #05c1ed; /* voor vlakken: knoppen, lijnen, iconen */
+  --blue-ink: #04566a; /* blauw voor tekst, leesbaar op wit en op zand */
+
+  --font-head: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
 
@@ -64,25 +70,26 @@ h1,
 h2,
 h3 {
   font-family: var(--font-head);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em; /* Plus Jakarta heeft een smalle spatie */
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
 
 h1 {
   font-size: clamp(2.4rem, 6.4vw, 5.2rem);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 h2 {
   font-size: clamp(1.8rem, 3.8vw, 3rem);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 h3 {
   font-size: 1.3rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
@@ -112,9 +119,23 @@ a {
   padding-block: clamp(64px, 10vw, 128px);
 }
 
+/* De "donkere" secties (header, hero, tarieven, belstrook, footer) zijn zand
+   met antraciet tekst. Voor- en achtergrond wisselen hier om, zodat
+   componenten die var(--ink) als vlak en var(--paper) als tekst gebruiken
+   vanzelf kloppen. */
 .dark {
+  --ink: var(--sand);
+  --ink-2: var(--sand-2);
+  --ink-3: var(--sand-3);
+  --paper: var(--antraciet);
+  --line-dark: rgb(31 37 41 / 0.16);
+  --mute-dark: rgb(31 37 41 / 0.74);
   background: var(--ink);
   color: var(--paper);
+}
+
+.dark :focus-visible {
+  outline-color: var(--blue-ink);
 }
 
 .dark .mute,
@@ -159,7 +180,7 @@ a {
 
 .btn-blue {
   background: var(--blue);
-  color: var(--ink);
+  color: var(--antraciet);
 }
 
 .btn-blue:hover {
@@ -200,8 +221,8 @@ a {
 .prose a:hover,
 .inline-link:hover {
   background: var(--blue);
-  color: var(--ink);
-  text-decoration-color: var(--ink);
+  color: var(--antraciet);
+  text-decoration-color: var(--antraciet);
 }
 
 .sr-only {

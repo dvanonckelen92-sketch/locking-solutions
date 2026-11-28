@@ -1,4 +1,4 @@
-import { business } from './business';
+import { business, openingRates } from './business';
 
 const id = `${business.url}/#bedrijf`;
 
@@ -44,7 +44,7 @@ export const breadcrumbs = (items: { name: string; path?: string }[]) => ({
   })),
 });
 
-export const serviceSchema = (name: string, description: string, path: string) => ({
+export const serviceSchema = (name: string, description: string, path: string, withRates = false) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   name,
@@ -52,4 +52,21 @@ export const serviceSchema = (name: string, description: string, path: string) =
   url: `${business.url}${path}`,
   provider: { '@id': id },
   areaServed: { '@type': 'Country', name: 'België' },
+  ...(withRates ? { offers: rateOffers(path) } : {}),
 });
+
+/** De tarieven voor deur openen, zoals ze zichtbaar op de dienstpagina staan. */
+const rateOffers = (path: string) =>
+  openingRates.periods.map((p) => ({
+    '@type': 'Offer',
+    name: `${p.label} (${p.when}), eerste uur`,
+    url: `${business.url}${path}#tarieven`,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: p.price,
+      priceCurrency: 'EUR',
+      valueAddedTaxIncluded: false,
+      unitCode: 'HUR',
+      referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'HUR' },
+    },
+  }));

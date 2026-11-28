@@ -60,7 +60,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     top: 0;
     z-index: 50;
     border-bottom: 1px solid var(--line-dark);
-    background: rgb(10 10 11 / 0.88);
+    background: rgb(232 223 213 / 0.92);
     backdrop-filter: blur(12px);
   }
   .bar {
@@ -111,7 +111,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     font-family: var(--font-mono);
     font-size: 0.75rem;
     background: var(--ink);
-    color: var(--blue);
+    color: var(--blue-ink);
     padding: 2px 6px;
     border-radius: 4px;
     margin-right: 4px;
@@ -203,13 +203,13 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     }
     .nav a:hover {
       background: none;
-      color: var(--blue);
+      color: var(--blue-ink);
     }
     .nav a[aria-current='page']::after {
       display: none;
     }
     .nav a[aria-current='page'] {
-      color: var(--blue);
+      color: var(--blue-ink);
     }
   }
 </style>

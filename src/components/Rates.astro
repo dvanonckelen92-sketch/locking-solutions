@@ -1,0 +1,155 @@
+---
+import { openingRates } from '../data/business';
+interface Props {
+  /** Compact: enkel de drie prijzen, zonder btw- en garantie-uitleg (voor de homepagina). */
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const { periods, radiusKm } = openingRates;
+---
+
+<div class="rates">
+  <ul class="periods">
+    {
+      periods.map((p) => (
+        <li class="period">
+          <p class="label">{p.label}</p>
+          <p class="price">
+            <span class="eur">€</span>&nbsp;{p.price}
+          </p>
+          <p class="unit">excl. btw, eerste uur</p>
+          <p class="when">{p.when}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    compact ? (
+      <p class="note">
+        Binnen {radiusKm} km rond Heers zonder verplaatsingskosten. Na de interventie kan uw deur altijd weer op slot.
+      </p>
+    ) : (
+      <ul class="notes">
+        <li>
+          <strong>Verplaatsing.</strong> Binnen een straal van {radiusKm} km rond Heers rekenen we geen
+          verplaatsingskosten. Verder weg komen die erbij, dat zeggen we vooraf aan de telefoon.
+        </li>
+        <li>
+          <strong>Altijd weer op slot.</strong> Na onze interventie kan de deur minstens met een tijdelijk slot weer
+          afgesloten worden. Moet een slot besteld worden, dan komen we terug om het definitief te herstellen.
+        </li>
+        <li>
+          <strong>Btw.</strong> Voor een privéwoning ouder dan 10 jaar geldt 6% btw, voor een woning jonger dan 10 jaar
+          21%.
+        </li>
+      </ul>
+    )
+  }
+</div>
+
+<style>
+  .periods {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .period {
+    border: 1px solid var(--line-light);
+    border-radius: var(--radius);
+    padding: 20px 20px 18px;
+    background: var(--paper);
+  }
+  .period p {
+    margin: 0;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-ink);
+  }
+  .price {
+    font-family: var(--font-head);
+    font-size: clamp(2.2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-top: 10px !important;
+  }
+  .eur {
+    font-size: 0.6em;
+    vertical-align: 0.35em;
+  }
+  .unit {
+    font-size: 0.88rem;
+    color: var(--mute-light);
+  }
+  .when {
+    margin-top: 14px !important;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-light);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+  }
+  .notes {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 0.97rem;
+  }
+  .notes strong {
+    font-weight: 600;
+  }
+  .note {
+    margin: 18px 0 0;
+    font-size: 0.97rem;
+    color: var(--mute-light);
+  }
+
+  /* Op een donkere sectie */
+  :global(.dark) .period {
+    background: var(--ink-2);
+    border-color: var(--line-dark);
+  }
+  :global(.dark) .unit,
+  :global(.dark) .note {
+    color: var(--mute-dark);
+  }
+  :global(.dark) .when {
+    border-color: var(--line-dark);
+  }
+
+  @media (max-width: 640px) {
+    .periods {
+      grid-template-columns: 1fr;
+    }
+    .period {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      column-gap: 12px;
+      padding: 16px 18px;
+    }
+    .label,
+    .unit,
+    .when {
+      grid-column: 1;
+    }
+    .price {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      margin-top: 0 !important;
+    }
+    .when {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

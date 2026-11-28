@@ -13,9 +13,22 @@ export const business = {
   country: 'BE',
   vat: 'BE 1003 409 075',
   url: 'https://lockingsolutions.be',
-  hours: { label: 'Ma–Vr', opens: '08:00', closes: '18:00' },
+  hours: { label: 'Ma–Vr', opens: '07:30', closes: '18:30' },
   mapsHref:
     'https://www.google.com/maps/search/?api=1&query=Breedpadstraat+44%2C+3870+Heers',
+} as const;
+
+/**
+ * Tarieven voor dringend een deur openen: prijs voor het eerste uur, excl. btw.
+ * Eén bron voor de dienstpagina, de homepagina, schema.org en llms.txt.
+ */
+export const openingRates = {
+  radiusKm: 15,
+  periods: [
+    { id: 'dag', label: 'Werkuren', when: 'Ma–vr 7u30–18u30', price: 65 },
+    { id: 'avond', label: 'Avond', when: 'Ma–vr 18u30–22u00', price: 105 },
+    { id: 'nacht', label: 'Nacht en weekend', when: '22u00–7u30, za en zo', price: 165 },
+  ],
 } as const;
 
 /** Hosting en formulieren via Netlify (staat ook in de privacyverklaring). */

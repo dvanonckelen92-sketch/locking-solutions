@@ -48,9 +48,9 @@ const { service, index, tone = 'light' } = Astro.props;
       box-shadow 0.3s var(--ease);
   }
   .tone-dark a {
-    color: var(--paper);
-    background: var(--ink-2);
-    border-color: var(--line-dark);
+    color: var(--antraciet);
+    background: var(--sand);
+    border-color: transparent;
   }
   a:hover {
     border-color: var(--ink);
@@ -97,7 +97,7 @@ const { service, index, tone = 'light' } = Astro.props;
     font-weight: 700;
   }
   .tone-dark .urgent {
-    color: var(--blue);
+    color: var(--blue-ink);
   }
   h3 {
     font-size: 1.4rem;
@@ -109,7 +109,7 @@ const { service, index, tone = 'light' } = Astro.props;
     flex: 1;
   }
   .tone-dark p {
-    color: var(--mute-dark);
+    color: var(--mute-light);
   }
   .more {
     display: inline-flex;
