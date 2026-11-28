@@ -1,11 +1,34 @@
 ---
-import { openingRates } from '../data/business';
+import { openingRates, ratesFor } from '../data/business';
+import { getLang } from '../i18n';
 interface Props {
   /** Compact: enkel de drie prijzen, zonder btw- en garantie-uitleg (voor de homepagina). */
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
-const { periods, radiusKm } = openingRates;
+const lang = getLang(Astro.url);
+const periods = ratesFor(lang);
+const { radiusKm } = openingRates;
+const c = {
+  nl: {
+    unit: 'excl. btw, eerste uur',
+    note: `Binnen ${radiusKm} km rond Heers zonder verplaatsingskosten. Na de interventie kan uw deur altijd weer op slot.`,
+    notes: [
+      ['Verplaatsing.', `Binnen een straal van ${radiusKm} km rond Heers rekenen we geen verplaatsingskosten. Verder weg komen die erbij, dat zeggen we vooraf aan de telefoon.`],
+      ['Altijd weer op slot.', 'Na onze interventie kan de deur minstens met een tijdelijk slot weer afgesloten worden. Moet een slot besteld worden, dan komen we terug om het definitief te herstellen.'],
+      ['Btw.', 'Voor een privéwoning ouder dan 10 jaar geldt 6% btw, voor een woning jonger dan 10 jaar 21%.'],
+    ],
+  },
+  fr: {
+    unit: 'HTVA, première heure',
+    note: `Pas de frais de déplacement dans un rayon de ${radiusKm} km autour de Heers. Après l’intervention, votre porte peut toujours être refermée à clé.`,
+    notes: [
+      ['Déplacement.', `Dans un rayon de ${radiusKm} km autour de Heers, nous ne comptons pas de frais de déplacement. Au-delà, ils s’ajoutent : nous vous le disons d’avance au téléphone.`],
+      ['Toujours refermée.', 'Après notre intervention, la porte peut au minimum être refermée avec une serrure provisoire. Si une serrure doit être commandée, nous revenons pour la réparation définitive.'],
+      ['TVA.', 'Pour une habitation privée de plus de 10 ans, la TVA est de 6 %. Pour une habitation de moins de 10 ans, elle est de 21 %.'],
+    ],
+  },
+}[lang];
 ---
 
 <div class="rates">
@@ -17,7 +40,7 @@ const { periods, radiusKm } = openingRates;
           <p class="price">
             <span class="eur">€</span>&nbsp;{p.price}
           </p>
-          <p class="unit">excl. btw, eerste uur</p>
+          <p class="unit">{c.unit}</p>
           <p class="when">{p.when}</p>
         </li>
       ))
@@ -26,23 +49,14 @@ const { periods, radiusKm } = openingRates;
 
   {
     compact ? (
-      <p class="note">
-        Binnen {radiusKm} km rond Heers zonder verplaatsingskosten. Na de interventie kan uw deur altijd weer op slot.
-      </p>
+      <p class="note">{c.note}</p>
     ) : (
       <ul class="notes">
-        <li>
-          <strong>Verplaatsing.</strong> Binnen een straal van {radiusKm} km rond Heers rekenen we geen
-          verplaatsingskosten. Verder weg komen die erbij, dat zeggen we vooraf aan de telefoon.
-        </li>
-        <li>
-          <strong>Altijd weer op slot.</strong> Na onze interventie kan de deur minstens met een tijdelijk slot weer
-          afgesloten worden. Moet een slot besteld worden, dan komen we terug om het definitief te herstellen.
-        </li>
-        <li>
-          <strong>Btw.</strong> Voor een privéwoning ouder dan 10 jaar geldt 6% btw, voor een woning jonger dan 10 jaar
-          21%.
-        </li>
+        {c.notes.map(([title, text]) => (
+          <li>
+            <strong>{title}</strong> {text}
+          </li>
+        ))}
       </ul>
     )
   }

@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CallCta from '../components/CallCta.astro';
+import { pages } from '../i18n';
+// Netlify toont deze pagina voor elk onbestaand adres, in beide talen. Daarom staat
+// er onder de Nederlandse tekst ook een korte Franse regel.
 ---
 
 <Base title="Pagina niet gevonden" description="Deze pagina bestaat niet (meer). Ga naar de startpagina of bekijk de diensten van Locking Solutions.">
@@ -11,7 +14,18 @@ import CallCta from '../components/CallCta.astro';
     title="Deze deur blijft dicht."
     lede="De pagina die u zoekt bestaat niet (meer). Misschien vindt u wat u nodig hebt bij de diensten."
   >
-    <p><a class="btn btn-blue" href="/diensten">Naar de diensten</a></p>
+    <p class="links">
+      <a class="btn btn-blue" href={pages.services.nl}>Naar de diensten</a>
+      <a class="btn btn-ghost" href={pages.services.fr} lang="fr">Page introuvable : voir nos services</a>
+    </p>
   </PageHero>
   <CallCta />
 </Base>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

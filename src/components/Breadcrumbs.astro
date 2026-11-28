@@ -3,9 +3,11 @@ interface Props {
   items: { name: string; path?: string }[];
 }
 const { items } = Astro.props;
+import { getLang, ui } from '../i18n';
+const t = ui[getLang(Astro.url)];
 ---
 
-<nav aria-label="Kruimelpad" class="crumbs">
+<nav aria-label={t.breadcrumbs} class="crumbs">
   <ol>
     {
       items.map((item, i) => (

@@ -1,57 +1,61 @@
 ---
 import Logo from './Logo.astro';
 import GoogleLogo from './GoogleLogo.astro';
-import { business, credit } from '../data/business';
-import { services } from '../data/services';
+import { areaFor, business, credit } from '../data/business';
+import { getServices } from '../data/services';
+import { getLang, pages, servicePath, ui } from '../i18n';
 const year = new Date().getFullYear();
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const services = getServices(lang);
 ---
 
 <footer class="footer dark">
   <div class="wrap grid">
     <div class="brand">
       <Logo />
-      <p class="mute">
-        Slotenmaker uit {business.city}, voor particulieren en bedrijven in {business.area.region} en heel België.
-        Interventies dag en nacht, 7 dagen op 7.
-      </p>
+      <p class="mute">{t.footerAbout(business.city, areaFor(lang).region)}</p>
       <p class="google-links">
-        <a href={business.google.profile} target="_blank" rel="noopener"><GoogleLogo size={18} /> Ons Google-profiel</a>
-        <a href={business.google.review} target="_blank" rel="noopener">Schrijf een review</a>
+        <a href={business.google.profile} target="_blank" rel="noopener"><GoogleLogo size={18} /> {t.googleProfile}</a>
+        <a href={business.google.review} target="_blank" rel="noopener">{t.writeReview}</a>
       </p>
     </div>
 
     <div>
-      <h2 class="h">Gegevens</h2>
+      <h2 class="h">{t.contactDetails}</h2>
       <address>
         <a href={business.phoneHref}>{business.phoneDisplay}</a><br />
         <a href={`mailto:${business.email}`}>{business.email}</a><br />
         <a href={business.mapsHref} rel="noopener">{business.street}<br />{business.postalCode} {business.city}</a>
       </address>
-      <p class="mute small">Btw {business.vat}</p>
+      <p class="mute small">{t.vat} {business.vat}</p>
     </div>
 
     <div>
-      <h2 class="h">Openingsuren</h2>
+      <h2 class="h">{t.hours}</h2>
       <dl class="hours">
-        <dt>{business.hours.label}</dt>
+        <dt>{t.days}</dt>
         <dd>{business.hours.opens}–{business.hours.closes}</dd>
-        <dt>Interventies</dt>
+        <dt>{t.interventions}</dt>
         <dd><span class="blue">24/7</span></dd>
       </dl>
     </div>
 
-    <nav aria-label="Diensten">
-      <h2 class="h">Diensten</h2>
+    <nav aria-label={t.nav.services}>
+      <h2 class="h">{t.nav.services}</h2>
       <ul>
-        {services.map((s) => <li><a href={`/diensten/${s.slug}`}>{s.name}</a></li>)}
+        {services.map((s) => <li><a href={servicePath(lang, s.slug)}>{s.name}</a></li>)}
       </ul>
     </nav>
   </div>
 
   <div class="wrap base">
     <p>© {year} {business.name}</p>
-    <p><a href="/over-ons">Over ons</a> · <a href="/samenwerking">Samenwerking</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacyverklaring</a></p>
-    <p class="credit">Website door <a href={credit.url} rel="nofollow">{credit.name}</a></p>
+    <p>
+      <a href={pages.about[lang]}>{t.nav.about}</a> · <a href={pages.partners[lang]}>{t.nav.partners}</a> ·
+      <a href={pages.contact[lang]}>{t.nav.contact}</a> · <a href={pages.privacy[lang]}>{t.nav.privacy}</a>
+    </p>
+    <p class="credit">{t.madeBy} <a href={credit.url} rel="nofollow">{credit.name}</a></p>
   </div>
 </footer>
 

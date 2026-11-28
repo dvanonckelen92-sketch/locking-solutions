@@ -41,11 +41,48 @@ export const business = {
 export const openingRates = {
   radiusKm: 15,
   periods: [
-    { id: 'dag', label: 'Werkuren', when: 'Ma–vr 7u30–18u30', price: 65 },
-    { id: 'avond', label: 'Avond', when: 'Ma–vr 18u30–22u00', price: 105 },
-    { id: 'nacht', label: 'Nacht en weekend', when: '22u00–7u30, za en zo', price: 165 },
+    {
+      id: 'dag',
+      label: 'Werkuren',
+      when: 'Ma–vr 7u30–18u30',
+      price: 65,
+      fr: { label: 'Heures de bureau', when: 'Lu–ve 7h30–18h30' },
+    },
+    {
+      id: 'avond',
+      label: 'Avond',
+      when: 'Ma–vr 18u30–22u00',
+      price: 105,
+      fr: { label: 'Soirée', when: 'Lu–ve 18h30–22h00' },
+    },
+    {
+      id: 'nacht',
+      label: 'Nacht en weekend',
+      when: '22u00–7u30, za en zo',
+      price: 165,
+      fr: { label: 'Nuit et week-end', when: '22h00–7h30, sa et di' },
+    },
   ],
 } as const;
+
+/** Tarieven met labels in de gevraagde taal. */
+export const ratesFor = (lang: 'nl' | 'fr') =>
+  openingRates.periods.map((p) => ({
+    id: p.id,
+    price: p.price,
+    label: lang === 'fr' ? p.fr.label : p.label,
+    when: lang === 'fr' ? p.fr.when : p.when,
+  }));
+
+/** Werkgebied met plaatsnamen in de gevraagde taal. */
+export const areaFor = (lang: 'nl' | 'fr') =>
+  lang === 'fr'
+    ? {
+        radiusKm: business.area.radiusKm,
+        region: 'Hesbaye',
+        towns: ['Saint-Trond', 'Looz', 'Tongres', 'Landen', 'Hasselt', 'Waremme'],
+      }
+    : business.area;
 
 /** Hosting en formulieren via Netlify (staat ook in de privacyverklaring). */
 export const host = { name: 'Netlify', privacyUrl: 'https://www.netlify.com/privacy/' };

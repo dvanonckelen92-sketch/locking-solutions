@@ -2,23 +2,32 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { business } from '../data/business';
+import { getLang, pages, ui } from '../i18n';
 
+interface Props {
+  /** Dezelfde pagina in de andere taal; anders de startpagina van die taal */
+  altHref?: string;
+}
+const lang = getLang(Astro.url);
+const other = lang === 'nl' ? 'fr' : 'nl';
+const t = ui[lang];
+const altHref = Astro.props.altHref ?? pages.home[other];
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const nav = [
-  { href: '/diensten', label: 'Diensten' },
-  { href: '/over-ons', label: 'Over ons' },
-  { href: '/contact', label: 'Contact' },
+  { href: pages.services[lang], label: t.nav.services },
+  { href: pages.about[lang], label: t.nav.about },
+  { href: pages.contact[lang], label: t.nav.contact },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
 <header class="header dark">
   <div class="wrap bar">
-    <a href="/" class="home" aria-label="Locking Solutions, naar de startpagina">
+    <a href={pages.home[lang]} class="home" aria-label={t.homeAria}>
       <Logo />
     </a>
 
-    <nav id="menu" class="nav" aria-label="Hoofdmenu">
+    <nav id="menu" class="nav" aria-label={t.mainNav}>
       <ul>
         {
           nav.map((item) => (
@@ -32,13 +41,17 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       </ul>
     </nav>
 
-    <a class="btn btn-blue call" href={business.phoneHref} aria-label={`Bel ${business.phoneDisplay}, dag en nacht`}>
+    <a class="lang" href={altHref} hreflang={other === 'fr' ? 'fr-BE' : 'nl-BE'} lang={other} aria-label={t.switchAria}>
+      {t.switchLabel}
+    </a>
+
+    <a class="btn btn-blue call" href={business.phoneHref} aria-label={t.callAria(business.phoneDisplay)}>
       <Icon name="phone" />
       <span class="call-text"><span class="tag">24/7</span> {business.phoneDisplay}</span>
     </a>
 
     <button class="toggle" aria-expanded="false" aria-controls="menu">
-      <span class="sr-only">Menu</span>
+      <span class="sr-only">{t.menu}</span>
       <span class="bars" aria-hidden="true"></span>
     </button>
   </div>
@@ -101,6 +114,23 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     bottom: 4px;
     height: 2px;
     background: var(--blue);
+  }
+  .lang {
+    display: grid;
+    place-items: center;
+    min-width: 46px;
+    height: 46px;
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease);
+  }
+  .lang:hover {
+    background: var(--ink-3);
   }
   .call {
     min-height: 46px;

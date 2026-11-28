@@ -1,0 +1,197 @@
+---
+// Contactpagina, gedeeld door /contact (nl) en /fr/contact (fr).
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CallCta from '../components/CallCta.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import GoogleReview from '../components/GoogleReview.astro';
+import { business } from '../data/business';
+import { getService } from '../data/services';
+import { breadcrumbs, localBusiness } from '../data/schema';
+import { getLang, pages, servicePath, ui } from '../i18n';
+import van from '../assets/bestelwagen-locking-solutions.jpg';
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const vanImg = await getImage({ src: van, width: 1200, format: 'jpg' });
+const imageUrl = new URL(vanImg.src, Astro.site).href;
+const openHref = servicePath(lang, getService('deur-openen', lang).slug);
+const breakInHref = servicePath(lang, getService('herstelling-na-inbraak', lang).slug);
+
+const c = {
+  nl: {
+    title: 'Contact slotenmaker in Heers',
+    description: `Contacteer Locking Solutions in Heers: ${business.phoneDisplay} of ${business.email}. Kantoor ma–vr 7u30–18u30, interventies 24/7.`,
+    h1: 'Bel ons. Voor interventies dag en nacht.',
+    lede: 'Buitengesloten of dringend hulp nodig? Bellen is het snelst. Voor een vraag of een afspraak kan u ook mailen.',
+    linksA: 'Lees ook hoe een',
+    linkOpen: 'interventie bij een dichtgevallen deur',
+    linksB: 'verloopt, of wat we doen na een',
+    linkBreak: 'inbraak',
+    phone: 'Telefoon · 24/7',
+    email: 'E-mail',
+    address: 'Adres',
+    cta: 'Liever meteen iemand aan de lijn?',
+  },
+  fr: {
+    title: 'Contacter un serrurier à Heers',
+    description: `Contactez Locking Solutions à Heers : ${business.phoneDisplay} ou ${business.email}. Bureau lu–ve 7h30–18h30, interventions 24/7.`,
+    h1: 'Appelez-nous. Interventions jour et nuit.',
+    lede: 'Enfermé dehors ou besoin d’aide urgente ? Le plus rapide est d’appeler. Pour une question ou un rendez-vous, vous pouvez aussi nous écrire.',
+    linksA: 'Découvrez aussi comment se déroule une',
+    linkOpen: 'intervention pour une porte claquée',
+    linksB: ', ou ce que nous faisons après un',
+    linkBreak: 'cambriolage',
+    phone: 'Téléphone · 24/7',
+    email: 'E-mail',
+    address: 'Adresse',
+    cta: 'Vous préférez parler à quelqu’un tout de suite ?',
+  },
+}[lang];
+const crumbs = [{ name: t.home, path: pages.home[lang] }, { name: t.nav.contact }];
+---
+
+<Base title={c.title} description={c.description} jsonLd={[localBusiness(imageUrl), breadcrumbs(crumbs)]} alternates={pages.contact}>
+  <PageHero crumbs={crumbs} title={c.h1} lede={c.lede}>
+    <p class="hero-links">
+      {c.linksA} <a class="inline-link" href={openHref}>{c.linkOpen}</a>{lang === 'nl' ? ' ' : ''}{c.linksB}{' '}
+      <a class="inline-link" href={breakInHref}>{c.linkBreak}</a>.
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap cards">
+      <a class="card dark big" href={business.phoneHref}>
+        <span class="icon"><Icon name="phone" /></span>
+        <span class="k">{c.phone}</span>
+        <span class="v">{business.phoneDisplay}</span>
+      </a>
+      <a class="card" href={`mailto:${business.email}`}>
+        <span class="icon"><Icon name="mail" /></span>
+        <span class="k">{c.email}</span>
+        <span class="v">{business.email}</span>
+      </a>
+      <a class="card" href={business.mapsHref} rel="noopener">
+        <span class="icon"><Icon name="pin" /></span>
+        <span class="k">{c.address}</span>
+        <span class="v">{business.street}<br />{business.postalCode} {business.city}</span>
+      </a>
+      <div class="card">
+        <span class="icon"><Icon name="clock" /></span>
+        <span class="k">{t.hours}</span>
+        <dl>
+          <dt>{t.days}</dt>
+          <dd>{business.hours.opens}–{business.hours.closes}</dd>
+          <dt>{t.interventions}</dt>
+          <dd>24/7</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="wrap">
+      <ContactForm />
+      <p class="legal mute">{business.name} · {business.street}, {business.postalCode} {business.city} · {t.vat} {business.vat}</p>
+    </div>
+    <div class="wrap review-wrap">
+      <GoogleReview />
+    </div>
+  </section>
+
+  <CallCta title={c.cta} />
+</Base>
+
+<style>
+  .review-wrap {
+    margin-top: clamp(48px, 7vw, 88px);
+  }
+  .hero-links {
+    margin-top: 20px;
+    max-width: 60ch;
+    color: var(--mute-dark);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 32px;
+    min-height: 220px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line-light);
+    background: #fff;
+    text-decoration: none;
+    transition:
+      border-color 0.3s var(--ease),
+      transform 0.3s var(--ease);
+  }
+  a.card:hover {
+    border-color: var(--ink);
+    transform: translateY(-3px);
+  }
+  .card.dark {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .card.dark:hover {
+    border-color: var(--blue);
+  }
+  .icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--antraciet);
+    margin-bottom: auto;
+  }
+  .icon :global(svg) {
+    width: 20px;
+  }
+  .k {
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .v {
+    font-family: var(--font-head);
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .big .v {
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 16px;
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  dd {
+    margin: 0;
+  }
+  .legal {
+    margin-top: 32px;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 720px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

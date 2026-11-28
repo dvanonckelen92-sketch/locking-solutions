@@ -1,0 +1,191 @@
+---
+// Privacyverklaring, gedeeld door /privacy (nl) en /fr/confidentialite (fr).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CallCta from '../components/CallCta.astro';
+import { business, host } from '../data/business';
+import { breadcrumbs } from '../data/schema';
+import { getLang, pages, ui } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const mail = `<a href="mailto:${business.email}">${business.email}</a>`;
+const hostLink = (label: string) => `<a href="${host.privacyUrl}" rel="noopener">${label}</a>`;
+const who = `${business.name}, ${business.street}, ${business.postalCode} ${business.city}`;
+
+// Elke sectie: titel en alinea's (HTML) of een lijst.
+type Block = { h2: string; p?: string[]; list?: string[]; after?: string[] };
+const c: { title: string; description: string; updated: string; blocks: Block[] } = {
+  nl: {
+    title: 'Privacyverklaring',
+    description:
+      'Hoe Locking Solutions omgaat met uw persoonsgegevens: welke gegevens we verwerken, waarom, hoe lang, en welke rechten u hebt.',
+    updated: 'Laatst bijgewerkt op 23 november 2026.',
+    blocks: [
+      {
+        h2: 'Wie is verantwoordelijk?',
+        p: [
+          `${who}, btw ${business.vat}, is verantwoordelijk voor de verwerking van uw persoonsgegevens. Voor vragen over privacy kan u terecht bij ${mail} of op ${business.phoneDisplay}.`,
+        ],
+      },
+      {
+        h2: 'Welke gegevens verwerken we?',
+        p: ['We verwerken alleen de gegevens die u zelf aan ons geeft:'],
+        list: [
+          'wanneer u belt of mailt: uw naam, telefoonnummer, e-mailadres en wat u ons vertelt;',
+          'wanneer u het contactformulier gebruikt: uw naam, e-mailadres, eventueel uw telefoonnummer, en uw bericht;',
+          'wanneer we bij u een opdracht uitvoeren: het adres van de interventie en de gegevens die nodig zijn voor de factuur.',
+        ],
+      },
+      {
+        h2: 'Waarom gebruiken we die gegevens?',
+        list: [
+          'om uw vraag te beantwoorden en een interventie of afspraak in te plannen;',
+          'om de opdracht uit te voeren en te factureren;',
+          'om te voldoen aan wettelijke verplichtingen, zoals de boekhoudwetgeving.',
+        ],
+        after: [
+          'De rechtsgrond is de uitvoering van een overeenkomst of de stappen die u daarvoor vraagt, en onze wettelijke verplichtingen. We gebruiken uw gegevens niet voor reclame en verkopen ze niet door.',
+        ],
+      },
+      {
+        h2: 'Wie krijgt uw gegevens?',
+        p: [
+          `We delen uw gegevens alleen met partijen die we nodig hebben om onze diensten te leveren, zoals onze boekhouder. Deze website en het contactformulier draaien bij ${host.name}. Berichten via het formulier worden daar opgeslagen en naar ons e-mailadres doorgestuurd. ${host.name} is gevestigd in de Verenigde Staten; hoe zij met gegevens omgaan, leest u in het ${hostLink(`privacybeleid van ${host.name}`)}.`,
+        ],
+      },
+      {
+        h2: 'Hoe lang bewaren we ze?',
+        p: [
+          'Niet langer dan nodig. Een vraag die niet tot een opdracht leidt, verwijderen we zodra ze afgehandeld is. Facturen en de gegevens die erbij horen, bewaren we zo lang als de boekhoudwetgeving dat oplegt.',
+        ],
+      },
+      {
+        h2: 'Cookies en statistieken',
+        p: [
+          'Deze website plaatst geen cookies en gebruikt geen statistiek- of advertentiediensten. De lettertypes staan op onze eigen server, zodat uw bezoek niet aan derden wordt doorgegeven. Klikt u op de link naar Google Maps, dan gelden vanaf dan de voorwaarden van Google.',
+        ],
+      },
+      {
+        h2: 'Uw rechten',
+        p: [
+          `U hebt het recht om uw gegevens in te kijken, te laten verbeteren of te laten wissen, de verwerking te laten beperken, bezwaar te maken en uw gegevens over te dragen. Stuur daarvoor een mail naar ${mail}. We antwoorden binnen een maand.`,
+          'Bent u het niet eens met hoe we met uw gegevens omgaan, dan kan u een klacht indienen bij de <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">Gegevensbeschermingsautoriteit</a>.',
+        ],
+      },
+    ],
+  },
+  fr: {
+    title: 'Déclaration de confidentialité',
+    description:
+      'Comment Locking Solutions traite vos données personnelles : quelles données, pourquoi, pendant combien de temps, et quels sont vos droits.',
+    updated: 'Dernière mise à jour le 23 novembre 2026.',
+    blocks: [
+      {
+        h2: 'Qui est responsable ?',
+        p: [
+          `${who}, TVA ${business.vat}, est responsable du traitement de vos données personnelles. Pour toute question sur la vie privée, vous pouvez nous contacter à ${mail} ou au ${business.phoneDisplay}.`,
+        ],
+      },
+      {
+        h2: 'Quelles données traitons-nous ?',
+        p: ['Nous traitons uniquement les données que vous nous communiquez vous-même :'],
+        list: [
+          'quand vous appelez ou écrivez : votre nom, votre numéro de téléphone, votre adresse e-mail et ce que vous nous dites ;',
+          'quand vous utilisez le formulaire de contact : votre nom, votre adresse e-mail, éventuellement votre numéro de téléphone, et votre message ;',
+          'quand nous réalisons une mission chez vous : l’adresse de l’intervention et les données nécessaires à la facture.',
+        ],
+      },
+      {
+        h2: 'Pourquoi utilisons-nous ces données ?',
+        list: [
+          'pour répondre à votre question et planifier une intervention ou un rendez-vous ;',
+          'pour réaliser la mission et la facturer ;',
+          'pour respecter nos obligations légales, comme la législation comptable.',
+        ],
+        after: [
+          'La base juridique est l’exécution d’un contrat ou des démarches que vous demandez à cet effet, ainsi que nos obligations légales. Nous n’utilisons pas vos données à des fins publicitaires et ne les revendons pas.',
+        ],
+      },
+      {
+        h2: 'Qui reçoit vos données ?',
+        p: [
+          `Nous partageons vos données uniquement avec les parties dont nous avons besoin pour fournir nos services, comme notre comptable. Ce site web et le formulaire de contact sont hébergés chez ${host.name}. Les messages envoyés via le formulaire y sont stockés et transférés vers notre adresse e-mail. ${host.name} est établi aux États-Unis ; la façon dont ils traitent les données est décrite dans la ${hostLink(`politique de confidentialité de ${host.name}`)}.`,
+        ],
+      },
+      {
+        h2: 'Combien de temps les conservons-nous ?',
+        p: [
+          'Pas plus longtemps que nécessaire. Une demande qui n’aboutit pas à une mission est supprimée dès qu’elle est traitée. Les factures et les données qui y sont liées sont conservées aussi longtemps que la législation comptable l’impose.',
+        ],
+      },
+      {
+        h2: 'Cookies et statistiques',
+        p: [
+          'Ce site web ne place pas de cookies et n’utilise aucun service de statistiques ou de publicité. Les polices de caractères sont hébergées sur notre propre serveur, pour que votre visite ne soit pas transmise à des tiers. Si vous cliquez sur le lien vers Google Maps, les conditions de Google s’appliquent à partir de ce moment.',
+        ],
+      },
+      {
+        h2: 'Vos droits',
+        p: [
+          `Vous avez le droit de consulter vos données, de les faire corriger ou effacer, de faire limiter leur traitement, de vous y opposer et de les transférer. Envoyez-nous pour cela un e-mail à ${mail}. Nous répondons dans un délai d’un mois.`,
+          'Si vous n’êtes pas d’accord avec la façon dont nous traitons vos données, vous pouvez introduire une plainte auprès de l’<a href="https://www.autoriteprotectiondonnees.be" rel="noopener">Autorité de protection des données</a>.',
+        ],
+      },
+    ],
+  },
+}[lang];
+const crumbs = [{ name: t.home, path: pages.home[lang] }, { name: c.title }];
+---
+
+<Base title={c.title} description={c.description} jsonLd={[breadcrumbs(crumbs)]} alternates={pages.privacy}>
+  <PageHero crumbs={crumbs} title={c.title} lede={c.updated} />
+
+  <section class="section">
+    <div class="wrap">
+      <article class="prose privacy">
+        {
+          c.blocks.map((b) => (
+            <>
+              <h2>{b.h2}</h2>
+              {b.p?.map((p) => <p set:html={p} />)}
+              {b.list && (
+                <ul>
+                  {b.list.map((li) => (
+                    <li>{li}</li>
+                  ))}
+                </ul>
+              )}
+              {b.after?.map((p) => <p set:html={p} />)}
+            </>
+          ))
+        }
+      </article>
+    </div>
+  </section>
+
+  <CallCta />
+</Base>
+
+<style>
+  .privacy {
+    max-width: 68ch;
+  }
+  .privacy h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    margin-top: 48px;
+  }
+  .privacy h2:first-child {
+    margin-top: 0;
+  }
+  .privacy ul {
+    padding-left: 1.2em;
+    margin: 0 0 1em;
+  }
+  .privacy li {
+    margin-bottom: 6px;
+  }
+  .privacy li::marker {
+    color: var(--blue-ink);
+  }
+</style>

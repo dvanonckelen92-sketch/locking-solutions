@@ -4,6 +4,7 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { business } from '../data/business';
+import { getLang, htmlLang, ogLocale, ui, type Lang } from '../i18n';
 import van from '../assets/bestelwagen-locking-solutions.jpg';
 
 interface Props {
@@ -14,30 +15,45 @@ interface Props {
   description: string;
   jsonLd?: object[];
   ogImage?: ImageMetadata;
+  /** Pad van dezelfde pagina in elke taal, voor hreflang en de taalwissel */
+  alternates?: Record<Lang, string>;
 }
 
-const { title, fullTitle = false, description, jsonLd = [], ogImage = van } = Astro.props;
+const { title, fullTitle = false, description, jsonLd = [], ogImage = van, alternates } = Astro.props;
+const lang = getLang(Astro.url);
 const pageTitle = fullTitle ? title : `${title} | ${business.name}`;
 const pathname = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '');
 const canonical = new URL(pathname === '' ? '/' : pathname, Astro.site).href;
 const og = await getImage({ src: ogImage, width: 1200, format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site).href;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const other: Lang = lang === 'nl' ? 'fr' : 'nl';
 ---
 
 <!doctype html>
-<html lang="nl-BE">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="nl-BE" href={abs(alternates.nl)} />
+          <link rel="alternate" hreflang="fr-BE" href={abs(alternates.fr)} />
+          <link rel="alternate" hreflang="x-default" href={abs(alternates.nl)} />
+        </>
+      )
+    }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#e8dfd5" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="nl_BE" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {alternates && <meta property="og:locale:alternate" content={ogLocale[other]} />}
     <meta property="og:site_name" content={business.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -49,12 +65,11 @@ const ogUrl = new URL(og.src, Astro.site).href;
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
   <body>
-    <a class="skip" href="#inhoud">Naar de inhoud</a>
-    <Header />
+    <a class="skip" href="#inhoud">{ui[lang].skip}</a>
+    <Header altHref={alternates?.[other]} />
     <main id="inhoud">
       <slot />
     </main>
     <Footer />
   </body>
 </html>
-

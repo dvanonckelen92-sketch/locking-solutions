@@ -1,5 +1,7 @@
 ---
 // Draaischijf van een cijferslot, als beeld voor de 24/7-wachtdienst.
+import { getLang, ui } from '../i18n';
+const t = ui[getLang(Astro.url)];
 const ticks = Array.from({ length: 60 }, (_, i) => i);
 const numbers = Array.from({ length: 12 }, (_, i) => i * 5);
 ---
@@ -31,7 +33,7 @@ const numbers = Array.from({ length: 12 }, (_, i) => i * 5);
     <circle cx="100" cy="100" r="54" class="hub" />
     <path d="M100 2 l6 10 h-12 Z" class="pointer" />
     <text x="100" y="98" text-anchor="middle" class="big">24/7</text>
-    <text x="100" y="118" text-anchor="middle" class="small">WACHTDIENST</text>
+    <text x="100" y="118" text-anchor="middle" class="small">{t.dialLabel}</text>
   </svg>
 </div>
 

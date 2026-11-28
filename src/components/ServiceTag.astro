@@ -3,6 +3,7 @@
 // aan zijn ring, zoals een label aan een sleutelbos.
 import Icon from './Icon.astro';
 import type { Service } from '../data/services';
+import { getLang, servicePath, ui } from '../i18n';
 
 interface Props {
   service: Service;
@@ -10,15 +11,16 @@ interface Props {
   tone?: 'dark' | 'light';
 }
 const { service, index, tone = 'light' } = Astro.props;
+const lang = getLang(Astro.url);
 ---
 
 <li class:list={['tag', `tone-${tone}`]}>
-  <a href={`/diensten/${service.slug}`}>
+  <a href={servicePath(lang, service.slug)}>
     <span class="ring" aria-hidden="true"></span>
     {service.urgent && <span class="code"><span class="urgent">24/7</span></span>}
     <h3>{service.name}</h3>
     <p>{service.short}</p>
-    <span class="more">Meer over {service.name.toLowerCase()} <Icon name="arrow" /></span>
+    <span class="more">{ui[lang].moreAbout(service.name)} <Icon name="arrow" /></span>
   </a>
 </li>
 

@@ -1,4 +1,5 @@
-import { business, openingRates } from './business';
+import { business, ratesFor } from './business';
+import type { Lang } from '../i18n';
 import { plain } from './inline';
 
 /** FAQPage: enkel met vragen die zichtbaar op dezelfde pagina staan. */
@@ -53,7 +54,7 @@ export const localBusiness = (imageUrl: string) => ({
       geoMidpoint: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
       geoRadius: business.area.radiusKm * 1000,
     },
-    { '@type': 'Place', name: business.area.region },
+    { '@type': 'Place', name: business.area.region, alternateName: 'Hesbaye' },
     { '@type': 'Country', name: 'België' },
   ],
 });
@@ -69,7 +70,7 @@ export const breadcrumbs = (items: { name: string; path?: string }[]) => ({
   })),
 });
 
-export const serviceSchema = (name: string, description: string, path: string, withRates = false) => ({
+export const serviceSchema = (name: string, description: string, path: string, withRates = false, lang: Lang = 'nl') => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   name,
@@ -77,15 +78,16 @@ export const serviceSchema = (name: string, description: string, path: string, w
   url: `${business.url}${path}`,
   provider: { '@id': id },
   areaServed: { '@type': 'Country', name: 'België' },
-  ...(withRates ? { offers: rateOffers(path) } : {}),
+  inLanguage: lang === 'fr' ? 'fr-BE' : 'nl-BE',
+  ...(withRates ? { offers: rateOffers(path, lang) } : {}),
 });
 
 /** De tarieven voor deur openen, zoals ze zichtbaar op de dienstpagina staan. */
-const rateOffers = (path: string) =>
-  openingRates.periods.map((p) => ({
+const rateOffers = (path: string, lang: Lang) =>
+  ratesFor(lang).map((p) => ({
     '@type': 'Offer',
-    name: `${p.label} (${p.when}), eerste uur`,
-    url: `${business.url}${path}#tarieven`,
+    name: `${p.label} (${p.when}), ${lang === 'fr' ? 'première heure' : 'eerste uur'}`,
+    url: `${business.url}${path}#${lang === 'fr' ? 'tarifs' : 'tarieven'}`,
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
       price: p.price,

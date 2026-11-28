@@ -3,14 +3,22 @@ import Dial from './Dial.astro';
 import Icon from './Icon.astro';
 import KeyEdge from './KeyEdge.astro';
 import { business } from '../data/business';
+import { getLang } from '../i18n';
 interface Props {
   title?: string;
   text?: string;
 }
-const {
-  title = 'Nood aan een slotenmaker?',
-  text = 'Jezelf buitengesloten, een defect slot, of wilt u uw woning beter beveiligen? Bel ons. Voor interventies zijn we dag en nacht bereikbaar.',
-} = Astro.props;
+const defaults = {
+  nl: {
+    title: 'Nood aan een slotenmaker?',
+    text: 'Jezelf buitengesloten, een defect slot, of wilt u uw woning beter beveiligen? Bel ons. Voor interventies zijn we dag en nacht bereikbaar.',
+  },
+  fr: {
+    title: 'Besoin d’un serrurier ?',
+    text: 'Enfermé dehors, une serrure en panne, ou envie de mieux sécuriser votre habitation ? Appelez-nous. Pour les interventions, nous sommes joignables jour et nuit.',
+  },
+}[getLang(Astro.url)];
+const { title = defaults.title, text = defaults.text } = Astro.props;
 ---
 
 <KeyEdge color="ink" />

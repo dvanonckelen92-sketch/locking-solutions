@@ -1,17 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CallCta from '../components/CallCta.astro';
+import ThanksView from '../views/ThanksView.astro';
 ---
 
-<Base title="Bericht verstuurd" description="Uw bericht aan Locking Solutions is verstuurd. We nemen zo snel mogelijk contact op.">
-  <meta name="robots" content="noindex" slot="head" />
-  <PageHero
-    crumbs={[{ name: 'Home', path: '/' }, { name: 'Bericht verstuurd' }]}
-    title="Bedankt, uw bericht is verstuurd."
-    lede="We nemen zo snel mogelijk contact met u op. Is het dringend? Bel ons dan rechtstreeks."
-  >
-    <p><a class="btn btn-blue" href="/">Terug naar de startpagina</a></p>
-  </PageHero>
-  <CallCta />
-</Base>
+<ThanksView />

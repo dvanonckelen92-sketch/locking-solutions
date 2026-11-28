@@ -8,5 +8,5 @@ export default defineConfig({
   site: 'https://lockingsolutions.be',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/bedankt') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/bedankt') && !page.includes('/fr/merci') })],
 });

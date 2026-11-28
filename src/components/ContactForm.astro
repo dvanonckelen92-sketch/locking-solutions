@@ -1,17 +1,60 @@
 ---
 import Icon from './Icon.astro';
+import { getLang, pages } from '../i18n';
 
 interface Props {
-  /** Vooraf gekozen klanttype, bv. op de samenwerkingspagina */
+  /** Vooraf gekozen klanttype (Nederlandse waarde), bv. op de samenwerkingspagina */
   preset?: string;
 }
 const { preset = '' } = Astro.props;
+const lang = getLang(Astro.url);
+
+// De waarde blijft Nederlands, zodat inzendingen in Netlify in beide talen gelijk binnenkomen.
 const clientTypes = [
-  'Particulier',
-  'Bedrijf of handelszaak',
-  'Vastgoedkantoor of syndicus',
-  'Aannemer',
+  { value: 'Particulier', fr: 'Particulier' },
+  { value: 'Bedrijf of handelszaak', fr: 'Entreprise ou commerce' },
+  { value: 'Vastgoedkantoor of syndicus', fr: 'Agence immobilière ou syndic' },
+  { value: 'Aannemer', fr: 'Entrepreneur' },
 ];
+
+const c = {
+  nl: {
+    title: 'Stuur ons een bericht',
+    intro: 'Voor een vraag, een offerte of een afspraak. We antwoorden per mail of telefoon.',
+    name: 'Naam',
+    phone: 'Telefoon',
+    optional: '(optioneel)',
+    email: 'E-mail',
+    type: 'Ik ben',
+    message: 'Uw vraag',
+    honeypot: 'Laat dit leeg',
+    privacyBefore: 'We gebruiken uw gegevens alleen om uw vraag te beantwoorden. Meer in de',
+    privacyLink: 'privacyverklaring',
+    send: 'Verstuur',
+    urgent: 'Dringend, bijvoorbeeld buitengesloten? Bel dan rechtstreeks, dat is het snelst.',
+    sending: 'Bezig met versturen…',
+    sent: 'Bedankt, uw bericht is verstuurd. We nemen zo snel mogelijk contact op.',
+    failed: 'Versturen lukte niet. Bel of mail ons gerust rechtstreeks.',
+  },
+  fr: {
+    title: 'Envoyez-nous un message',
+    intro: 'Pour une question, un devis ou un rendez-vous. Nous répondons par e-mail ou par téléphone.',
+    name: 'Nom',
+    phone: 'Téléphone',
+    optional: '(facultatif)',
+    email: 'E-mail',
+    type: 'Je suis',
+    message: 'Votre question',
+    honeypot: 'Laissez ce champ vide',
+    privacyBefore: 'Nous utilisons vos données uniquement pour répondre à votre question. Plus d’infos dans la',
+    privacyLink: 'déclaration de confidentialité',
+    send: 'Envoyer',
+    urgent: 'C’est urgent, par exemple vous êtes enfermé dehors ? Appelez-nous directement, c’est le plus rapide.',
+    sending: 'Envoi en cours…',
+    sent: 'Merci, votre message a été envoyé. Nous vous recontactons dès que possible.',
+    failed: 'L’envoi a échoué. N’hésitez pas à nous appeler ou à nous écrire directement.',
+  },
+}[lang];
 
 // Netlify Forms: Netlify vindt dit formulier bij de deploy in de gebouwde HTML
 // (data-netlify + name) en mailt inzendingen door. Instellen van het
@@ -20,72 +63,76 @@ const clientTypes = [
 
 <div class="wrap-form">
   <div class="intro">
-    <h2>Stuur ons een bericht</h2>
-    <p class="mute">Voor een vraag, een offerte of een afspraak. We antwoorden per mail of telefoon.</p>
+    <h2>{c.title}</h2>
+    <p class="mute">{c.intro}</p>
   </div>
   <form
     class="form"
     name="contact"
     method="POST"
-    action="/bedankt"
+    action={pages.thanks[lang]}
     data-netlify="true"
     netlify-honeypot="bot-field"
     data-form
+    data-sending={c.sending}
+    data-sent={c.sent}
+    data-failed={c.failed}
   >
     <input type="hidden" name="form-name" value="contact" />
+    <input type="hidden" name="taal" value={lang} />
     <div class="row">
       <label>
-        <span>Naam</span>
+        <span>{c.name}</span>
         <input name="naam" autocomplete="name" required />
       </label>
       <label>
-        <span>Telefoon <em>(optioneel)</em></span>
+        <span>{c.phone} <em>{c.optional}</em></span>
         <input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" />
       </label>
     </div>
     <div class="row">
       <label>
-        <span>E-mail</span>
+        <span>{c.email}</span>
         <input name="email" type="email" autocomplete="email" spellcheck="false" required />
       </label>
       <label>
-        <span>Ik ben</span>
+        <span>{c.type}</span>
         <select name="type">
-          {clientTypes.map((t) => <option selected={t === preset}>{t}</option>)}
+          {clientTypes.map((t) => <option value={t.value} selected={t.value === preset}>{lang === 'fr' ? t.fr : t.value}</option>)}
         </select>
       </label>
     </div>
     <label>
-      <span>Uw vraag</span>
+      <span>{c.message}</span>
       <textarea name="bericht" rows="5" required></textarea>
     </label>
     {/* honeypot tegen spam: onzichtbaar voor bezoekers, bots vullen het in */}
     <p class="hp" aria-hidden="true">
-      <label>Laat dit leeg <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      <label>{c.honeypot} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
     </p>
     <p class="note">
-      We gebruiken uw gegevens alleen om uw vraag te beantwoorden. Meer in de <a href="/privacy">privacyverklaring</a>.
+      {c.privacyBefore} <a href={pages.privacy[lang]}>{c.privacyLink}</a>.
     </p>
     <div class="actions">
       <button class="btn btn-blue" type="submit">
-        Verstuur <Icon name="arrow" />
+        {c.send} <Icon name="arrow" />
       </button>
       <p class="status" role="status" aria-live="polite"></p>
     </div>
-    <p class="urgent">Dringend, bijvoorbeeld buitengesloten? Bel dan rechtstreeks, dat is het snelst.</p>
+    <p class="urgent">{c.urgent}</p>
   </form>
 </div>
 
 <script>
   // Versturen zonder te herladen. Zonder JavaScript post het formulier gewoon
-  // naar Netlify en komt de bezoeker op /bedankt terecht.
+  // naar Netlify en komt de bezoeker op de bedankpagina terecht.
   document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = form.querySelector('.status')!;
       const button = form.querySelector('button')!;
       button.disabled = true;
-      status.textContent = 'Bezig met versturen…';
+      status.textContent = form.dataset.sending ?? '';
       try {
         const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
         const res = await fetch('/', {
@@ -95,9 +142,9 @@ const clientTypes = [
         });
         if (!res.ok) throw new Error();
         form.reset();
-        status.textContent = 'Bedankt, uw bericht is verstuurd. We nemen zo snel mogelijk contact op.';
+        status.textContent = form.dataset.sent ?? '';
       } catch {
-        status.textContent = 'Versturen lukte niet. Bel of mail ons gerust rechtstreeks.';
+        status.textContent = form.dataset.failed ?? '';
       } finally {
         button.disabled = false;
       }

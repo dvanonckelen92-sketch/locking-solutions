@@ -14,6 +14,8 @@ import domEniqGuardS from '../assets/dom/dom-eniq-guard-s.webp';
 import domEasykeySlim from '../assets/dom/dom-easykey-slim.webp';
 import domEasykeyAdapt from '../assets/dom/dom-easykey-adapt.webp';
 import { openingRates } from './business';
+import { servicesFr } from './services.fr';
+import type { Lang } from '../i18n';
 
 const [rDag, rAvond, rNacht] = openingRates.periods;
 
@@ -51,6 +53,8 @@ export interface Faq {
 }
 
 export interface Service {
+  /** Taalonafhankelijke sleutel = Nederlandse slug. Leeg bij de Nederlandse diensten zelf. */
+  key?: string;
   slug: string;
   /** Korte naam voor menu en kaarten */
   name: string;
@@ -767,4 +771,14 @@ export const services: Service[] = [
   },
 ];
 
-export const getService = (slug: string) => services.find((s) => s.slug === slug)!;
+/** Sleutel die een dienst in beide talen verbindt (de Nederlandse slug). */
+export const serviceKey = (s: Service) => s.key ?? s.slug;
+
+export const getServices = (lang: Lang = 'nl') => (lang === 'fr' ? servicesFr : services);
+
+/** Dienst op sleutel (Nederlandse slug), in de gevraagde taal. */
+export const getService = (key: string, lang: Lang = 'nl') => {
+  const found = getServices(lang).find((s) => serviceKey(s) === key);
+  if (!found) throw new Error(`Onbekende dienst: ${key} (${lang})`);
+  return found;
+};

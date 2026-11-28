@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { business, openingRates } from '../data/business';
-import { services } from '../data/services';
+import { getServices } from '../data/services';
+import { pages, servicePath } from '../i18n';
+const services = getServices('nl');
 
 // Korte, feitelijke samenvatting van de site voor taalmodellen.
 export const GET: APIRoute = () => {
@@ -18,6 +20,11 @@ export const GET: APIRoute = () => {
     '## Diensten',
     '',
     ...services.map((s) => `- [${s.name}](${business.url}/diensten/${s.slug}): ${s.short}`),
+    '',
+    '## Services en français',
+    '',
+    `- [Page d’accueil](${business.url}${pages.home.fr})`,
+    ...getServices('fr').map((s) => `- [${s.name}](${business.url}${servicePath('fr', s.slug)}): ${s.short}`),
     '',
     '## Tarieven deur openen',
     '',

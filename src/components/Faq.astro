@@ -3,6 +3,7 @@
 // HTML (geen verborgen tekst), <details> klapt ze enkel visueel in.
 import { inline } from '../data/inline';
 import type { Faq } from '../data/services';
+import { getLang, ui } from '../i18n';
 
 interface Props {
   items: Faq[];
@@ -10,7 +11,7 @@ interface Props {
   /** Eerste vraag standaard open */
   openFirst?: boolean;
 }
-const { items, title = 'Veelgestelde vragen', openFirst = true } = Astro.props;
+const { items, title = ui[getLang(Astro.url)].faqTitle, openFirst = true } = Astro.props;
 ---
 
 <section class="faq reveal" aria-labelledby="faq-title">

@@ -1,0 +1,421 @@
+---
+// Startpagina, gedeeld door / (nl) en /fr (fr).
+import { Image, Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cylinder from '../components/Cylinder.astro';
+import KeyEdge from '../components/KeyEdge.astro';
+import HeroMark from '../components/HeroMark.astro';
+import ServiceTag from '../components/ServiceTag.astro';
+import Keyhole from '../components/Keyhole.astro';
+import CallCta from '../components/CallCta.astro';
+import Icon from '../components/Icon.astro';
+import Rates from '../components/Rates.astro';
+import GoogleReview from '../components/GoogleReview.astro';
+import Faq from '../components/Faq.astro';
+import { areaFor, business, openingRates } from '../data/business';
+import { getService, getServices } from '../data/services';
+import { faqSchema, localBusiness } from '../data/schema';
+import { getLang, pages, servicePath, ui } from '../i18n';
+import van from '../assets/bestelwagen-locking-solutions.jpg';
+import robbyFace from '../assets/robby-adams-gezicht.jpg';
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const vanImg = await getImage({ src: van, width: 1200, format: 'jpg' });
+const imageUrl = new URL(vanImg.src, Astro.site).href;
+
+const services = getServices(lang);
+const work = ['sloten-en-cilinders', 'elektrische-sloten', 'ramen-en-schuiframen', 'deurdrangers']
+  .map((k) => getService(k, lang))
+  .filter((s) => s.image);
+
+const area = areaFor(lang);
+const and = lang === 'fr' ? 'et' : 'en';
+const list = (items: readonly string[]) => `${items.slice(0, -1).join(', ')} ${and} ${items[items.length - 1]}`;
+const opening = getService('deur-openen', lang);
+const openingHref = servicePath(lang, opening.slug);
+
+// De vijf vragen die we het vaakst krijgen, overgenomen van de dienstpagina's.
+const pick = (key: string, i: number) => getService(key, lang).faq![i];
+const homeFaq = [
+  pick('deur-openen', 0),
+  pick('deur-openen', 1),
+  pick('deur-openen', 2),
+  pick('vloerveer-glazen-deur', 0),
+  pick('toegangscontrole', 0),
+];
+
+const c = {
+  nl: {
+    title: 'Slotenmaker in Heers en Haspengouw, 24/7 | Locking Solutions',
+    description:
+      'Slotenmaker in Heers voor Haspengouw en omgeving, van Sint-Truiden tot Tongeren. Deur openen, sloten vervangen en herstellen na inbraak, 24/7.',
+    h1a: 'Slotenmaker in Heers. Uw specialist in toegang en',
+    h1b: 'beveiliging',
+    ledeLink: 'Buitengesloten',
+    ledeRest:
+      'of een kapot slot? Geen zorgen. Wij staan dag én nacht voor u klaar, voor particulieren en bedrijven in Haspengouw en de rest van België.',
+    seeServices: 'Bekijk de diensten',
+    servicesId: 'diensten',
+    servicesTitle: 'Wat wij voor u kunnen doen.',
+    servicesLede:
+      'Van een deur die dichtviel tot een parlofoon die niet meer opent. Elke dienst heeft een eigen pagina met uitleg over hoe we te werk gaan.',
+    ratesId: 'tarieven',
+    ratesTitle: 'Buitengesloten? Dit kost het.',
+    ratesLede: 'Vaste prijzen voor het eerste uur, zodat u vooraf weet waar u aan toe bent. Btw en verplaatsing staan bij',
+    ratesLink: 'deur openen',
+    areaTitle: 'Uw slotenmaker in Haspengouw.',
+    areaLede: `We werken in heel België, maar de meeste klussen doen we binnen zo’n ${area.radiusKm} km rond ${business.city}: in Haspengouw en de rest van Zuid-Limburg, van ${list(area.towns.slice(0, 3))} tot ${list(area.towns.slice(3))}. Woont of werkt u in die buurt, dan zitten we bij een dringende oproep nooit ver weg.`,
+    areaText: `Binnen ${openingRates.radiusKm} km rond ${business.city} rekenen we voor het openen van een deur geen verplaatsingskosten. Ons adres en de route vindt u op`,
+    vanAlt:
+      'Zwarte bestelwagen van Locking Solutions met logo, telefoonnummer en de vermelding slotenmaker, automatisatie en elektriciteit',
+    aboutTitle: 'Vakmanschap, betrouwbaarheid en persoonlijke service.',
+    aboutText:
+      'Met jarenlange ervaring als slotenmaker weten we hoe belangrijk een goede beveiliging van uw woning of bedrijf is. Elke situatie is anders. Daarom zoeken we steeds naar een oplossing die veilig, duurzaam en passend is voor uw situatie.',
+    quote: '“We vinden het belangrijk om niet alleen een oplossing te bieden, maar ook mee te denken met onze klanten.”',
+    role: 'zaakvoerder & technieker',
+    readMore: 'Lees meer over Locking Solutions',
+    workTitle: 'Recent werk.',
+  },
+  fr: {
+    title: 'Serrurier à Heers et en Hesbaye, 24/7 | Locking Solutions',
+    description:
+      'Serrurier à Heers pour la Hesbaye et environs, de Saint-Trond à Waremme. Ouverture de porte, remplacement de serrures et réparation après cambriolage, 24/7.',
+    h1a: 'Serrurier à Heers. Votre spécialiste en accès et en',
+    h1b: 'sécurité',
+    ledeLink: 'Enfermé dehors',
+    ledeRest:
+      'ou une serrure cassée ? Pas d’inquiétude. Nous sommes là jour et nuit, pour les particuliers et les entreprises en Hesbaye et dans le reste de la Belgique.',
+    seeServices: 'Voir les services',
+    servicesId: 'services',
+    servicesTitle: 'Ce que nous pouvons faire pour vous.',
+    servicesLede:
+      'D’une porte qui a claqué à un parlophone qui n’ouvre plus. Chaque service a sa propre page qui explique comment nous travaillons.',
+    ratesId: 'tarifs',
+    ratesTitle: 'Enfermé dehors ? Voici le prix.',
+    ratesLede: 'Des prix fixes pour la première heure, pour savoir d’avance à quoi vous attendre. TVA et déplacement : voir',
+    ratesLink: 'ouverture de porte',
+    areaTitle: 'Votre serrurier en Hesbaye.',
+    areaLede: `Nous travaillons dans toute la Belgique, mais la plupart de nos interventions se font dans un rayon d’environ ${area.radiusKm} km autour de ${business.city} : en Hesbaye et dans le reste du sud du Limbourg, de ${list(area.towns.slice(0, 3))} à ${list(area.towns.slice(3))}. Vous habitez ou travaillez dans la région ? En cas d’urgence, nous ne sommes jamais loin.`,
+    areaText: `Dans un rayon de ${openingRates.radiusKm} km autour de ${business.city}, nous ne comptons pas de frais de déplacement pour une ouverture de porte. Notre adresse et l’itinéraire se trouvent sur`,
+    vanAlt:
+      'Camionnette noire de Locking Solutions avec logo, numéro de téléphone et la mention serrurier, automatisation et électricité',
+    aboutTitle: 'Savoir-faire, fiabilité et service personnalisé.',
+    aboutText:
+      'Forts de nombreuses années d’expérience comme serrurier, nous savons à quel point une bonne sécurisation de votre habitation ou de votre entreprise est importante. Chaque situation est différente. C’est pourquoi nous cherchons toujours une solution sûre, durable et adaptée à votre situation.',
+    quote: '« Pour nous, il est important de ne pas seulement apporter une solution, mais aussi de réfléchir avec nos clients. »',
+    role: 'gérant et technicien',
+    readMore: 'En savoir plus sur Locking Solutions',
+    workTitle: 'Travaux récents.',
+  },
+}[lang];
+---
+
+<Base
+  title={c.title}
+  fullTitle
+  description={c.description}
+  jsonLd={[localBusiness(imageUrl), faqSchema(homeFaq)]}
+  alternates={pages.home}
+>
+  <section class="hero dark">
+    <HeroMark class="home-mark" />
+    <div class="wrap hero-inner">
+      <div class="copy">
+        <h1>{c.h1a} <span class="hl">{c.h1b}</span>.</h1>
+        <p class="lede">
+          <a class="inline-link" href={openingHref}>{c.ledeLink}</a> {c.ledeRest}
+        </p>
+        <div class="actions">
+          <a class="btn btn-blue" href={business.phoneHref}><Icon name="phone" /> {t.call} {business.phoneDisplay}</a>
+          <a class="btn btn-ghost" href={pages.services[lang]}>{c.seeServices} <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="visual">
+        <Cylinder />
+      </div>
+    </div>
+  </section>
+  <KeyEdge color="paper" />
+
+  <section class="section" id={c.servicesId}>
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>{c.servicesTitle}</h2>
+        <p class="lede">{c.servicesLede}</p>
+      </div>
+      <ul class="tags">
+        {services.map((s, i) => <ServiceTag service={s} index={i} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section dark rates-home" id={c.ratesId}>
+    <div class="wrap rates-inner">
+      <div class="reveal">
+        <h2>{c.ratesTitle}</h2>
+        <p class="lede">
+          {c.ratesLede}{' '}
+          <a class="inline-link" href={`${openingHref}#${c.ratesId}`}>{c.ratesLink}</a>.
+        </p>
+      </div>
+      <div class="reveal">
+        <Rates compact />
+      </div>
+    </div>
+  </section>
+
+  <section class="section area">
+    <div class="wrap area-inner">
+      <div class="reveal">
+        <h2>{c.areaTitle}</h2>
+      </div>
+      <div class="reveal">
+        <p class="lede">{c.areaLede}</p>
+        <p>
+          {c.areaText}{' '}
+          <a class="inline-link" href={business.google.profile} target="_blank" rel="noopener">Google Maps</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about">
+    <div class="wrap about-inner">
+      <Keyhole src={van} alt={c.vanAlt} />
+      <div class="reveal">
+        <h2>{c.aboutTitle}</h2>
+        <p>{c.aboutText}</p>
+        <blockquote>
+          <p>{c.quote}</p>
+          <footer>
+            <Image src={robbyFace} alt="" width={112} height={112} class="avatar" />
+            <span>{business.owner}, {c.role}</span>
+          </footer>
+        </blockquote>
+        <a class="inline-link" href={pages.about[lang]}>{c.readMore}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section work">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>{c.workTitle}</h2>
+      </div>
+      <ul class="gallery">
+        {
+          work.map((s) => (
+            <li class="reveal">
+              <a href={servicePath(lang, s.slug)}>
+                <Picture
+                  src={s.image!.src}
+                  alt={s.image!.alt}
+                  widths={[400, 700]}
+                  sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 280px"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                />
+                <span class="fig">
+                  {s.image!.caption}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section home-faq">
+    <div class="wrap faq-wrap">
+      <Faq items={homeFaq} />
+    </div>
+  </section>
+
+  <section class="section review-band">
+    <div class="wrap">
+      <GoogleReview />
+    </div>
+  </section>
+
+  <CallCta />
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(48px, 8vw, 104px);
+    padding-bottom: clamp(56px, 8vw, 104px);
+  }
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  }
+  .visual {
+    align-self: start;
+    position: relative;
+    z-index: 1;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.4);
+    padding: 24px 20px 18px;
+  }
+  /* Het logo-motief zakt onder het slot-kader, zodat ze elkaar niet raken */
+  .hero :global(.home-mark) {
+    width: min(32vw, 440px);
+    right: 6vw;
+    bottom: -6%;
+  }
+  @media (max-width: 960px) {
+    .hero :global(.home-mark) {
+      display: none;
+    }
+  }
+  .hl {
+    color: var(--blue-ink);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .head {
+    margin-bottom: 48px;
+  }
+  .tags {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .review-band {
+    padding-top: 0;
+  }
+  .area-inner {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(24px, 5vw, 72px);
+    align-items: start;
+  }
+  .area .lede {
+    color: var(--ink);
+  }
+  @media (max-width: 960px) {
+    .area-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+  .faq-wrap {
+    max-width: 900px;
+  }
+  .rates-inner {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  @media (max-width: 960px) {
+    .rates-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .about {
+    background: var(--paper-2);
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(32px, 6vw, 88px);
+    align-items: center;
+  }
+  blockquote {
+    margin: 28px 0;
+    padding: 4px 0 4px 24px;
+    border-left: 3px solid var(--blue);
+  }
+  blockquote p {
+    font-family: var(--font-head);
+    font-size: 1.35rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  blockquote footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mute-light);
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--blue);
+    flex: none;
+  }
+  .gallery {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .gallery li:nth-child(even) {
+    margin-top: 48px;
+  }
+  .gallery a {
+    display: block;
+    text-decoration: none;
+  }
+  .gallery :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.5s var(--ease);
+  }
+  .gallery a:hover :global(img),
+  .gallery a:focus-visible :global(img) {
+    filter: none;
+  }
+  .fig {
+    display: block;
+    margin-top: 12px;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 960px) {
+    .hero-inner,
+    .about-inner {
+      grid-template-columns: 1fr;
+    }
+    .visual {
+      max-width: 560px;
+    }
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+  </style>
