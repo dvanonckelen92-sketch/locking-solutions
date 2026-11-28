@@ -5,14 +5,8 @@ import raambeslag from '../assets/raambeslag-oud-en-nieuw.jpg';
 import valdorpel from '../assets/valdorpel-onder-deur.jpg';
 import deurkruk from '../assets/deurkruk-met-sleutels.jpg';
 import domTapkeyPro from '../assets/dom/dom-tapkey-pro-cilinder.webp';
-import domEniqPro from '../assets/dom/dom-eniq-pro-cilinder.webp';
-import domElsPro from '../assets/dom/dom-els-pro-cilinder.webp';
 import domTapkeyGuard from '../assets/dom/dom-tapkey-guard.webp';
 import domTapkeyGuardS from '../assets/dom/dom-tapkey-guard-s.webp';
-import domEniqGuard from '../assets/dom/dom-eniq-guard.webp';
-import domEniqGuardS from '../assets/dom/dom-eniq-guard-s.webp';
-import domEasykeySlim from '../assets/dom/dom-easykey-slim.webp';
-import domEasykeyAdapt from '../assets/dom/dom-easykey-adapt.webp';
 import { openingRates } from './business';
 import { servicesFr } from './services.fr';
 import type { Lang } from '../i18n';
@@ -406,7 +400,7 @@ export const services: Service[] = [
         list: [
           'Digitale knopcilinders, ook in een Pro-uitvoering die aan beide zijden gecontroleerd is',
           'Digitale halve cilinders',
-          'Digitaal deurbeslag voor Tapkey en ENiQ, en met codepaneel (DOM EasyKey)',
+          'Digitaal deurbeslag voor binnen- en buitendeuren (DOM Tapkey Guard en Guard S)',
           'Wandlezers (Access Manager en Hisec)',
           'Hangsloten',
           'Lockersloten (DOM Tapkey LoQ)',
@@ -422,9 +416,9 @@ export const services: Service[] = [
     related: ['elektrische-sloten', 'sloten-en-cilinders'],
     productGroups: [
     {
-      h2: 'Digitale cilinders van DOM',
+      h2: 'Digitale cilinder van DOM',
       intro:
-        'Een digitale cilinder vervangt de gewone cilinder in uw slot. Er is geen sleutel meer nodig: de deur opent met uw smartphone of een badge. DOM heeft drie digitale cilinders, elk voor een eigen systeem.',
+        'Een digitale cilinder vervangt de gewone cilinder in uw slot. Er is geen sleutel meer nodig: de deur opent met uw smartphone of een badge. U beheert hem in dezelfde Tapkey-app als uw andere sloten.',
       items: [
         {
           name: 'DOM Tapkey Pro',
@@ -438,38 +432,16 @@ export const services: Service[] = [
           image: domTapkeyPro,
           alt: 'Digitale knopcilinder DOM Tapkey Pro in roestvrij staal met groen oplichtende ring en Tapkey-logo',
         },
-        {
-          name: 'DOM ENiQ Pro',
-          text: 'De cilinder voor het ENiQ-systeem, dat u beheert met de ENiQ-software of -app.',
-          points: [
-            'Opent met Mifare-badges en -kaarten, waaronder DESFire',
-            'Programmeren met software, een masterkaart of een USB-sleutel',
-            'Later online functies nodig? Dan hoeft de cilinder niet vervangen te worden',
-          ],
-          image: domEniqPro,
-          alt: 'Digitale knopcilinder DOM ENiQ Pro in roestvrij staal met DOM-logo op de leesknop',
-        },
-        {
-          name: 'DOM ELS Pro',
-          text: 'De cilinder voor het ELS-systeem, dat werkt met 125 kHz-badges.',
-          points: [
-            'Opent met RFID-badges van 125 kHz, zoals Hitag en EM',
-            'Programmeren met software, een masterkaart, een programmeerkaart of een USB-sleutel',
-            'Draadloos te koppelen via radio (868 MHz)',
-          ],
-          image: domElsPro,
-          alt: 'Digitale knopcilinder DOM ELS Pro in roestvrij staal met groen oplichtende ring',
-        },
       ],
       shared:
-        'Alle drie zijn geschikt voor inbraakwerende deuren (SKG3), brandwerende deuren (T90) en buitendeuren (IP65). Ze bestaan als halve en dubbele cilinder en in een uitvoering voor glazen deuren. De batterij vervangt u langs de buitenkant, en er zijn vier afwerkingen: roestvrij staal, zwart, wit en gepolijst messing.',
+        'De Tapkey Pro is geschikt voor inbraakwerende deuren (SKG3), brandwerende deuren (T90) en buitendeuren (IP65). Hij bestaat als halve en dubbele cilinder en in een uitvoering voor glazen deuren. De batterij vervangt u langs de buitenkant, en er zijn vier afwerkingen: roestvrij staal, zwart, wit en gepolijst messing.',
       credit: 'Productfoto’s: DOM Security',
     },
     {
       h2: 'Digitaal deurbeslag van DOM',
       layout: 'grid',
       intro:
-        'Bij digitaal deurbeslag zit de lezer in het beslag zelf, boven de kruk. Het slot in de deur blijft, en vaak kunnen de bestaande boorgaten gebruikt worden. Er is deurbeslag voor Tapkey, voor ENiQ en met een codepaneel.',
+        'Bij digitaal deurbeslag zit de lezer in het beslag zelf, boven de kruk. Het slot in de deur blijft, en vaak kunnen de bestaande boorgaten gebruikt worden. Er is een uitvoering voor binnendeuren en een voor buitendeuren.',
       items: [
         {
           name: 'DOM Tapkey Guard',
@@ -494,52 +466,6 @@ export const services: Service[] = [
           ],
           image: domTapkeyGuardS,
           alt: 'Digitaal buitendeurbeslag DOM Tapkey Guard S in zwart met geïntegreerde lezer en kruk',
-        },
-        {
-          name: 'DOM ENiQ Guard',
-          text: 'Digitaal deurbeslag voor het ENiQ-systeem, beheerd met de ENiQ-app of -software.',
-          points: [
-            'Geen nieuwe boorgaten: het oude beslag gaat eraf, de Guard komt erop',
-            'Opent met Mifare- of Legic-badges of met de smartphone',
-            'Werkt samen met de andere ENiQ-producten, zoals de ENiQ Pro-cilinder',
-            'Verkrijgbaar in 3 kleuren',
-          ],
-          image: domEniqGuard,
-          alt: 'Digitaal deurbeslag DOM ENiQ Guard in zwart met groene leds en kruk',
-        },
-        {
-          name: 'DOM ENiQ Guard S',
-          text: 'De buitenvariant van de ENiQ Guard, voor buitendeuren.',
-          points: [
-            'Veiligheidsbeslag ES1, weerstandsklasse 2 volgens EN 16867, met boorbeveiliging',
-            'Stof- en waterdicht (IP66)',
-            'Smalle uitvoering voor profieldeuren, brede om oude gaten af te dekken',
-          ],
-          image: domEniqGuardS,
-          alt: 'Digitaal buitendeurbeslag DOM ENiQ Guard S in zwart met groene leds en kruk',
-        },
-        {
-          name: 'DOM EasyKey Slim',
-          text: 'Deurbeslag met codepaneel: de deur opent met een cijfercode, zonder badge of sleutel.',
-          points: [
-            'Tot 150 gebruikerscodes van 4 tot 6 cijfers',
-            'Toetsen met braille',
-            'Na 5 foute codes 1 minuut geblokkeerd',
-            'Noodopening met een mechanische sleutel',
-          ],
-          image: domEasykeySlim,
-          alt: 'Elektronisch deurbeslag DOM EasyKey Slim met cijfertoetsen, braille en kruk',
-        },
-        {
-          name: 'DOM EasyKey Adapt',
-          text: 'Hetzelfde codepaneel als de Slim, waarbij u de bestaande cilinder kan blijven gebruiken.',
-          points: [
-            'Past op bijna elk insteekslot',
-            'Vrije toegang: de deur tijdelijk open zonder code',
-            'De batterij gaat tot 3 jaar mee en waarschuwt als ze bijna leeg is',
-          ],
-          image: domEasykeyAdapt,
-          alt: 'Elektronisch deurbeslag DOM EasyKey Adapt met cijfertoetsen en kruk',
         },
       ],
       credit: 'Productfoto’s: DOM Security',
@@ -576,8 +502,8 @@ export const services: Service[] = [
       'Een deurdranger zorgt dat een deur vanzelf en gecontroleerd dichtgaat. Locking Solutions plaatst, regelt en herstelt mechanische en gemotoriseerde deurdrangers en deursluiters.',
     image: {
       src: valdorpel,
-      alt: 'Witte binnendeur met een valdorpel tegen tocht onderaan de deur',
-      caption: 'Valdorpel onderaan een binnendeur',
+      alt: 'Witte buitendeur met een valdorpel tegen tocht onderaan de deur, gezien vanaf de binnenkant',
+      caption: 'Valdorpel onderaan een buitendeur',
     },
     sections: [
       {

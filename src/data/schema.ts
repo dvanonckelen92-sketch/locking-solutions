@@ -22,7 +22,7 @@ export const localBusiness = (imageUrl: string) => ({
   '@id': id,
   name: business.name,
   url: business.url,
-  logo: `${business.url}/logo.jpg`,
+  logo: `${business.url}/logo.png`,
   image: imageUrl,
   telephone: '+32494486670',
   email: business.email,
