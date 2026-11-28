@@ -11,7 +11,7 @@ const periods = ratesFor(lang);
 const { radiusKm } = openingRates;
 const c = {
   nl: {
-    unit: 'excl. btw, eerste uur',
+    unit: 'excl. btw, per uur',
     note: `Binnen ${radiusKm} km rond Heers zonder verplaatsingskosten. Na de interventie kan uw deur altijd weer op slot.`,
     notes: [
       ['Verplaatsing.', `Binnen een straal van ${radiusKm} km rond Heers rekenen we geen verplaatsingskosten. Verder weg komen die erbij, dat zeggen we vooraf aan de telefoon.`],
@@ -20,7 +20,7 @@ const c = {
     ],
   },
   fr: {
-    unit: 'HTVA, première heure',
+    unit: 'HTVA, par heure',
     note: `Pas de frais de déplacement dans un rayon de ${radiusKm} km autour de Heers. Après l’intervention, votre porte peut toujours être refermée à clé.`,
     notes: [
       ['Déplacement.', `Dans un rayon de ${radiusKm} km autour de Heers, nous ne comptons pas de frais de déplacement. Au-delà, ils s’ajoutent : nous vous le disons d’avance au téléphone.`],

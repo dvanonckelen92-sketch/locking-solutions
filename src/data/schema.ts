@@ -86,7 +86,7 @@ export const serviceSchema = (name: string, description: string, path: string, w
 const rateOffers = (path: string, lang: Lang) =>
   ratesFor(lang).map((p) => ({
     '@type': 'Offer',
-    name: `${p.label} (${p.when}), ${lang === 'fr' ? 'première heure' : 'eerste uur'}`,
+    name: `${p.label} (${p.when}), ${lang === 'fr' ? 'par heure' : 'per uur'}`,
     url: `${business.url}${path}#${lang === 'fr' ? 'tarifs' : 'tarieven'}`,
     priceSpecification: {
       '@type': 'UnitPriceSpecification',

@@ -28,7 +28,7 @@ export const GET: APIRoute = () => {
     '',
     '## Tarieven deur openen',
     '',
-    'Prijs voor het eerste uur, exclusief btw:',
+    'Prijs per uur, exclusief btw:',
     '',
     ...openingRates.periods.map((p) => `- ${p.label} (${p.when}): € ${p.price}`),
     '',

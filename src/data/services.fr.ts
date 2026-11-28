@@ -67,7 +67,7 @@ export const servicesFr: Service[] = [
       },
       {
         q: 'Combien coûte une ouverture de porte la nuit ou le week-end ?',
-        a: `La nuit (${rNacht.when}), vous payez € ${rNacht.price} HTVA pour la première heure. En soirée, c’est € ${rAvond.price}, pendant les heures de bureau € ${rDag.price}. Dans un rayon de ${openingRates.radiusKm} km autour de Heers, il n’y a pas de frais de déplacement.`,
+        a: `La nuit (${rNacht.when}), vous payez € ${rNacht.price} HTVA par heure. En soirée, c’est € ${rAvond.price}, pendant les heures de bureau € ${rDag.price}. Dans un rayon de ${openingRates.radiusKm} km autour de Heers, il n’y a pas de frais de déplacement.`,
       },
       {
         q: 'Ma porte peut-elle être refermée le jour même ?',

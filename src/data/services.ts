@@ -121,7 +121,7 @@ export const services: Service[] = [
       },
       {
         q: 'Wat kost een deur openen ’s nachts of in het weekend?',
-        a: `’s Nachts (${rNacht.when}) betaalt u € ${rNacht.price} excl. btw voor het eerste uur. ’s Avonds is dat € ${rAvond.price}, tijdens de werkuren € ${rDag.price}. Binnen ${openingRates.radiusKm} km rond Heers komen er geen verplaatsingskosten bij.`,
+        a: `’s Nachts (${rNacht.when}) betaalt u € ${rNacht.price} excl. btw per uur. ’s Avonds is dat € ${rAvond.price}, tijdens de werkuren € ${rDag.price}. Binnen ${openingRates.radiusKm} km rond Heers komen er geen verplaatsingskosten bij.`,
       },
       {
         q: 'Kan mijn deur dezelfde dag weer op slot?',

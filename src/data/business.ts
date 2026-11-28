@@ -37,7 +37,7 @@ export const business = {
 } as const;
 
 /**
- * Tarieven voor dringend een deur openen: prijs voor het eerste uur, excl. btw.
+ * Tarieven voor dringend een deur openen: prijs per uur, excl. btw.
  * Eén bron voor de dienstpagina, de homepagina, schema.org en llms.txt.
  */
 export const openingRates = {
