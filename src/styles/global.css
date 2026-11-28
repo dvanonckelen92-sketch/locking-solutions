@@ -23,7 +23,8 @@
 
   --font-head: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Kleine labels (kruimelpad, bovenschriften, uren): Inter in hoofdletters */
+  --font-label: var(--font-body);
 
   --wrap: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -57,6 +58,13 @@ body {
   line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Uren en prijzen: cijfers even breed, zodat ze netjes onder elkaar staan */
+dd,
+.price,
+.when {
+  font-variant-numeric: tabular-nums;
 }
 
 img,

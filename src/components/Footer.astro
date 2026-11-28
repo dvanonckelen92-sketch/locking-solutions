@@ -54,7 +54,7 @@ const services = getServices(lang);
   <div class="wrap base">
     <p>© {year} {business.name}</p>
     <p>
-      <a href={pages.about[lang]}>{t.nav.about}</a> · <a href={pages.partners[lang]}>{t.nav.partners}</a> ·
+      <a href={pages.about[lang]}>{t.nav.about}</a> · <a href={pages.partners[lang]}>{t.nav.partners}</a> ·{' '}
       <a href={pages.contact[lang]}>{t.nav.contact}</a> · <a href={pages.privacy[lang]}>{t.nav.privacy}</a>
     </p>
     <p class="credit">{t.madeBy} <a href={credit.url} rel="nofollow">{credit.name}</a></p>
@@ -99,7 +99,7 @@ const services = getServices(lang);
     max-width: 32ch;
   }
   .h {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.76rem;
     font-weight: 500;
     letter-spacing: 0.1em;
@@ -129,7 +129,7 @@ const services = getServices(lang);
   }
   dd {
     margin: 0;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
   }
   .blue {
     color: var(--blue-ink);
