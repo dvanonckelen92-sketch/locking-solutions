@@ -1,16 +1,19 @@
 ---
-// Productkaarten met foto, bv. de digitale cilinders van DOM op de pagina toegangscontrole.
+// Productkaarten met foto, bv. de digitale cilinders en het deurbeslag van DOM.
+// layout 'list': brede foto links, tekst rechts. 'grid': kaarten met hoge foto bovenaan.
 import { Picture } from 'astro:assets';
 import type { ProductGroup } from '../data/services';
 
 interface Props {
   group: ProductGroup;
+  id: string;
 }
-const { group } = Astro.props;
+const { group, id } = Astro.props;
+const layout = group.layout ?? 'list';
 ---
 
-<section class="products reveal" aria-labelledby="products-title">
-  <h2 id="products-title">{group.h2}</h2>
+<section class:list={['products', 'reveal', layout]} aria-labelledby={id}>
+  <h2 id={id}>{group.h2}</h2>
   <p>{group.intro}</p>
   <ul class="cards">
     {
@@ -21,7 +24,7 @@ const { group } = Astro.props;
               src={p.image}
               alt={p.alt}
               widths={[240, 400, 600]}
-              sizes="(max-width: 640px) 70vw, 200px"
+              sizes={layout === 'grid' ? '(max-width: 640px) 60vw, 220px' : '(max-width: 640px) 70vw, 200px'}
               formats={['avif', 'webp']}
               loading="lazy"
             />
@@ -39,7 +42,7 @@ const { group } = Astro.props;
       ))
     }
   </ul>
-  <p class="shared">{group.shared}</p>
+  {group.shared && <p class="shared">{group.shared}</p>}
   <p class="credit">{group.credit}</p>
 </section>
 
@@ -55,26 +58,52 @@ const { group } = Astro.props;
     gap: 16px;
   }
   .card {
+    border: 1.5px solid var(--line-light);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  /* Lijst: brede productfoto links */
+  .list .card {
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
     gap: 24px;
     align-items: center;
     padding: 20px 24px 20px 12px;
-    border: 1.5px solid var(--line-light);
-    border-radius: var(--radius);
-    background: #fff;
   }
-  /* De fabrieksfoto's hebben veel witruimte rond de cilinder: iets inzoomen */
-  .photo {
+  /* De cilinderfoto's hebben veel witruimte: iets inzoomen */
+  .list .photo {
     overflow: hidden;
     aspect-ratio: 4 / 3;
   }
-  .photo :global(img) {
+  .list .photo :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transform: scale(1.35);
   }
+
+  /* Raster: hoge foto (deurkrukken) bovenaan */
+  .grid .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid .card {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 22px 22px;
+  }
+  .grid .photo {
+    aspect-ratio: 1 / 1;
+    max-width: 220px;
+    width: 100%;
+    margin: 0 auto 8px;
+  }
+  .grid .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
   h3 {
     font-size: 1.3rem;
     margin-bottom: 4px;
@@ -107,19 +136,22 @@ const { group } = Astro.props;
     margin-top: 20px;
   }
   .credit {
-    margin: 0;
+    margin: 12px 0 0;
     font-size: 0.82rem;
     color: var(--mute-light);
   }
   @media (max-width: 640px) {
-    .card {
+    .list .card {
       grid-template-columns: 1fr;
       gap: 8px;
       padding: 16px 18px 20px;
     }
-    .photo {
+    .list .photo {
       max-width: 240px;
       margin-inline: auto;
+    }
+    .grid .cards {
+      grid-template-columns: 1fr;
     }
   }
 </style>

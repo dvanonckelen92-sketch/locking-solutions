@@ -70,7 +70,7 @@ const jsonLd = [
             </section>
           ))
         }
-        {service.products && <div class="block"><ProductCards group={service.products} /></div>}
+        {service.productGroups?.map((g, i) => <div class="block"><ProductCards group={g} id={`producten-${i + 1}`} /></div>)}
         {service.faq && service.faq.length > 0 && <div class="block"><Faq items={service.faq} /></div>}
         <p class="more">
           Twijfelt u welke oplossing past? <a href={business.phoneHref}>Bel ons</a> of bekijk{' '}

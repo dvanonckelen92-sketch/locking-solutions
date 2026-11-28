@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
   const lines = [
     `# ${business.name}`,
     '',
-    `> Slotenmaker uit ${business.city} (België) voor particulieren en bedrijven, actief in heel België. Telefonisch bereikbaar en interventies 24/7; kantoor ${business.hours.label} ${business.hours.opens}–${business.hours.closes}.`,
+    `> Slotenmaker uit ${business.city} (België) voor particulieren en bedrijven. Focus op ${business.area.region}, binnen ongeveer ${business.area.radiusKm} km rond ${business.city} (onder meer ${business.area.towns.join(', ')}), maar actief in heel België. Telefonisch bereikbaar en interventies 24/7; kantoor ${business.hours.label} ${business.hours.opens}–${business.hours.closes}.`,
     '',
     `- Telefoon: ${business.phoneDisplay}`,
     `- E-mail: ${business.email}`,

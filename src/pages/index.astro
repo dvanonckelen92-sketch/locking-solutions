@@ -11,7 +11,7 @@ import Icon from '../components/Icon.astro';
 import Rates from '../components/Rates.astro';
 import GoogleReview from '../components/GoogleReview.astro';
 import Faq from '../components/Faq.astro';
-import { business } from '../data/business';
+import { business, openingRates } from '../data/business';
 import { services, getService } from '../data/services';
 import { faqSchema, localBusiness } from '../data/schema';
 import van from '../assets/bestelwagen-locking-solutions.jpg';
@@ -23,6 +23,9 @@ const imageUrl = new URL(vanImg.src, Astro.site).href;
 const work = ['sloten-en-cilinders', 'elektrische-sloten', 'ramen-en-schuiframen', 'deurdrangers']
   .map(getService)
   .filter((s) => s.image);
+
+const towns = business.area.towns;
+const list = (items: readonly string[]) => `${items.slice(0, -1).join(', ')} en ${items[items.length - 1]}`;
 
 // De vijf vragen die we het vaakst krijgen, overgenomen van de dienstpagina's.
 const pick = (slug: string, i: number) => getService(slug).faq![i];
@@ -36,9 +39,9 @@ const homeFaq = [
 ---
 
 <Base
-  title="Slotenmaker Heers, 24/7 | Locking Solutions"
+  title="Slotenmaker in Heers en Haspengouw, 24/7 | Locking Solutions"
   fullTitle
-  description="Slotenmaker in Heers voor particulieren en bedrijven. Deur openen, sloten vervangen en herstellen na inbraak, 24/7. Actief in heel België."
+  description="Slotenmaker in Heers voor Haspengouw en omgeving, van Sint-Truiden tot Tongeren. Deur openen, sloten vervangen en herstellen na inbraak, 24/7."
   jsonLd={[localBusiness(imageUrl), faqSchema(homeFaq)]}
 >
   <section class="hero dark">
@@ -48,7 +51,7 @@ const homeFaq = [
         <h1>Slotenmaker in Heers. Uw specialist in toegang en <span class="hl">beveiliging</span>.</h1>
         <p class="lede">
           <a class="inline-link" href="/diensten/deur-openen">Buitengesloten</a> of een kapot slot? Geen zorgen. Wij
-          staan dag én nacht voor u klaar, voor particulieren en bedrijven in heel België.
+          staan dag én nacht voor u klaar, voor particulieren en bedrijven in Haspengouw en de rest van België.
         </p>
         <div class="actions">
           <a class="btn btn-blue" href={business.phoneHref}><Icon name="phone" /> Bel {business.phoneDisplay}</a>
@@ -88,6 +91,27 @@ const homeFaq = [
       </div>
       <div class="reveal">
         <Rates compact />
+      </div>
+    </div>
+  </section>
+
+  <section class="section area">
+    <div class="wrap area-inner">
+      <div class="reveal">
+        <h2>Uw slotenmaker in Haspengouw.</h2>
+      </div>
+      <div class="reveal">
+        <p class="lede">
+          We werken in heel België, maar de meeste klussen doen we binnen zo’n {business.area.radiusKm} km rond
+          {' '}{business.city}: in Haspengouw en de rest van Zuid-Limburg, van {list(towns.slice(0, 3))} tot{' '}
+          {list(towns.slice(3))}. Woont of werkt u in die buurt, dan zitten we
+          bij een dringende oproep nooit ver weg.
+        </p>
+        <p>
+          Binnen {openingRates.radiusKm} km rond {business.city} rekenen we voor het openen van een deur geen
+          verplaatsingskosten. Ons adres en de route vindt u op{' '}
+          <a class="inline-link" href={business.google.profile} target="_blank" rel="noopener">Google Maps</a>.
+        </p>
       </div>
     </div>
   </section>
@@ -218,6 +242,20 @@ const homeFaq = [
 
   .review-band {
     padding-top: 0;
+  }
+  .area-inner {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(24px, 5vw, 72px);
+    align-items: start;
+  }
+  .area .lede {
+    color: var(--ink);
+  }
+  @media (max-width: 960px) {
+    .area-inner {
+      grid-template-columns: 1fr;
+    }
   }
   .faq-wrap {
     max-width: 900px;

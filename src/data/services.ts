@@ -7,6 +7,12 @@ import deurkruk from '../assets/deurkruk-met-sleutels.jpg';
 import domTapkeyPro from '../assets/dom/dom-tapkey-pro-cilinder.webp';
 import domEniqPro from '../assets/dom/dom-eniq-pro-cilinder.webp';
 import domElsPro from '../assets/dom/dom-els-pro-cilinder.webp';
+import domTapkeyGuard from '../assets/dom/dom-tapkey-guard.webp';
+import domTapkeyGuardS from '../assets/dom/dom-tapkey-guard-s.webp';
+import domEniqGuard from '../assets/dom/dom-eniq-guard.webp';
+import domEniqGuardS from '../assets/dom/dom-eniq-guard-s.webp';
+import domEasykeySlim from '../assets/dom/dom-easykey-slim.webp';
+import domEasykeyAdapt from '../assets/dom/dom-easykey-adapt.webp';
 import { openingRates } from './business';
 
 const [rDag, rAvond, rNacht] = openingRates.periods;
@@ -32,8 +38,10 @@ export interface ProductGroup {
   intro: string;
   items: Product[];
   /** Eigenschappen die alle producten in de groep delen */
-  shared: string;
+  shared?: string;
   credit: string;
+  /** 'list': foto links, tekst rechts (brede foto's). 'grid': kaarten met foto bovenaan (hoge foto's). */
+  layout?: 'list' | 'grid';
 }
 
 export interface Faq {
@@ -60,7 +68,7 @@ export interface Service {
   related: string[];
   /** Veelgestelde vragen, zichtbaar op de pagina én als FAQPage in schema.org */
   faq?: Faq[];
-  products?: ProductGroup;
+  productGroups?: ProductGroup[];
 }
 
 export const services: Service[] = [
@@ -394,7 +402,7 @@ export const services: Service[] = [
         list: [
           'Digitale knopcilinders, ook in een Pro-uitvoering die aan beide zijden gecontroleerd is',
           'Digitale halve cilinders',
-          'Digitaal deurbeslag (DOM Tapkey Guard en Guard S)',
+          'Digitaal deurbeslag voor Tapkey en ENiQ, en met codepaneel (DOM EasyKey)',
           'Wandlezers (Access Manager en Hisec)',
           'Hangsloten',
           'Lockersloten (DOM Tapkey LoQ)',
@@ -408,7 +416,8 @@ export const services: Service[] = [
       },
     ],
     related: ['elektrische-sloten', 'sloten-en-cilinders'],
-    products: {
+    productGroups: [
+    {
       h2: 'Digitale cilinders van DOM',
       intro:
         'Een digitale cilinder vervangt de gewone cilinder in uw slot. Er is geen sleutel meer nodig: de deur opent met uw smartphone of een badge. DOM heeft drie digitale cilinders, elk voor een eigen systeem.',
@@ -452,6 +461,86 @@ export const services: Service[] = [
         'Alle drie zijn geschikt voor inbraakwerende deuren (SKG3), brandwerende deuren (T90) en buitendeuren (IP65). Ze bestaan als halve en dubbele cilinder en in een uitvoering voor glazen deuren. De batterij vervangt u langs de buitenkant, en er zijn vier afwerkingen: roestvrij staal, zwart, wit en gepolijst messing.',
       credit: 'Productfoto’s: DOM Security',
     },
+    {
+      h2: 'Digitaal deurbeslag van DOM',
+      layout: 'grid',
+      intro:
+        'Bij digitaal deurbeslag zit de lezer in het beslag zelf, boven de kruk. Het slot in de deur blijft, en vaak kunnen de bestaande boorgaten gebruikt worden. Er is deurbeslag voor Tapkey, voor ENiQ en met een codepaneel.',
+      items: [
+        {
+          name: 'DOM Tapkey Guard',
+          text: 'Digitale deurkruk voor binnendeuren, beheerd met de Tapkey-app.',
+          points: [
+            'Opent met uw smartphone (NFC of Bluetooth) of met een badge',
+            'In een smalle, brede en compacte uitvoering, met één of twee lezers',
+            'Past bij alle gangbare Europese profielcilinders',
+            'Een licht- en geluidssignaal toont meteen of u binnen mag',
+          ],
+          image: domTapkeyGuard,
+          alt: 'Digitaal deurbeslag DOM Tapkey Guard in roestvrij staal met zwarte lezer, groene leds en rechte kruk',
+        },
+        {
+          name: 'DOM Tapkey Guard S',
+          text: 'De buitenvariant van de Tapkey Guard, voor buitendeuren en poorten.',
+          points: [
+            'SKG3-gecertificeerd, de hoogste inbraakwerendheidsklasse',
+            'Stof- en waterdicht (IP66)',
+            'Bestand tegen vandalisme (grade 4 volgens EN 1906)',
+            'Vaak passen de bestaande montagegaten',
+          ],
+          image: domTapkeyGuardS,
+          alt: 'Digitaal buitendeurbeslag DOM Tapkey Guard S in zwart met geïntegreerde lezer en kruk',
+        },
+        {
+          name: 'DOM ENiQ Guard',
+          text: 'Digitaal deurbeslag voor het ENiQ-systeem, beheerd met de ENiQ-app of -software.',
+          points: [
+            'Geen nieuwe boorgaten: het oude beslag gaat eraf, de Guard komt erop',
+            'Opent met Mifare- of Legic-badges of met de smartphone',
+            'Werkt samen met de andere ENiQ-producten, zoals de ENiQ Pro-cilinder',
+            'Verkrijgbaar in 3 kleuren',
+          ],
+          image: domEniqGuard,
+          alt: 'Digitaal deurbeslag DOM ENiQ Guard in zwart met groene leds en kruk',
+        },
+        {
+          name: 'DOM ENiQ Guard S',
+          text: 'De buitenvariant van de ENiQ Guard, voor buitendeuren.',
+          points: [
+            'Veiligheidsbeslag ES1, weerstandsklasse 2 volgens EN 16867, met boorbeveiliging',
+            'Stof- en waterdicht (IP66)',
+            'Smalle uitvoering voor profieldeuren, brede om oude gaten af te dekken',
+          ],
+          image: domEniqGuardS,
+          alt: 'Digitaal buitendeurbeslag DOM ENiQ Guard S in zwart met groene leds en kruk',
+        },
+        {
+          name: 'DOM EasyKey Slim',
+          text: 'Deurbeslag met codepaneel: de deur opent met een cijfercode, zonder badge of sleutel.',
+          points: [
+            'Tot 150 gebruikerscodes van 4 tot 6 cijfers',
+            'Toetsen met braille',
+            'Na 5 foute codes 1 minuut geblokkeerd',
+            'Noodopening met een mechanische sleutel',
+          ],
+          image: domEasykeySlim,
+          alt: 'Elektronisch deurbeslag DOM EasyKey Slim met cijfertoetsen, braille en kruk',
+        },
+        {
+          name: 'DOM EasyKey Adapt',
+          text: 'Hetzelfde codepaneel als de Slim, waarbij u de bestaande cilinder kan blijven gebruiken.',
+          points: [
+            'Past op bijna elk insteekslot',
+            'Vrije toegang: de deur tijdelijk open zonder code',
+            'De batterij gaat tot 3 jaar mee en waarschuwt als ze bijna leeg is',
+          ],
+          image: domEasykeyAdapt,
+          alt: 'Elektronisch deurbeslag DOM EasyKey Adapt met cijfertoetsen en kruk',
+        },
+      ],
+      credit: 'Productfoto’s: DOM Security',
+    },
+    ],
     faq: [
       {
         q: 'Werkt Tapkey zonder internet?',
@@ -460,6 +549,10 @@ export const services: Service[] = [
       {
         q: 'Wat als ik mijn smartphone verlies?',
         a: 'U bent niet aan één toestel gebonden. U logt in op een ander toestel, een pc of een tablet en trekt de toegang van het verloren toestel in.',
+      },
+      {
+        q: 'Kan ik mijn bestaande slot houden?',
+        a: 'Met digitaal deurbeslag wel: het slot in de deur blijft, enkel het beslag wordt vervangen. Vaak kunnen de bestaande boorgaten gebruikt worden.',
       },
       {
         q: 'Kan ik iemand tijdelijk toegang geven?',
@@ -508,7 +601,7 @@ export const services: Service[] = [
     h1: 'Glazen deur die dichtslaat of sleept? Wij herstellen de vloerveer.',
     short: 'Glazen deur die dichtslaat of sleept. Vloerveer en vloerpot herstellen of vervangen.',
     intro:
-      'Een glazen winkel- of kantoordeur hangt meestal op een vloerveer, ook wel vloerpomp genoemd: het mechanisme in de vloer dat de deur gecontroleerd laat dichtgaan. Begeeft die het, dan merkt u dat op twee manieren. De deur slaat ongeremd dicht, of ze zakt door en sleept over de vloer. Locking Solutions herstelt en vervangt vloerveren, vooral van DormaKaba.',
+      'Een glazen winkel- of kantoordeur, de inkomdeur van een appartementsgebouw of een pivoterende deur hangt meestal op een vloerveer, ook wel vloerpomp genoemd: het mechanisme in de vloer dat de deur gecontroleerd laat dichtgaan. Begeeft die het, dan merkt u dat op twee manieren. De deur slaat ongeremd dicht, of ze zakt door en sleept over de vloer. Locking Solutions herstelt en vervangt vloerveren, vooral van DormaKaba.',
     sections: [
       {
         h2: 'Olielekkage: de deur slaat ongeremd dicht',
@@ -520,6 +613,25 @@ export const services: Service[] = [
         h2: 'Verzakking: de deur sleept over de vloer of tegen het kader',
         body: [
           'Zakt de deur door, dan schuurt ze over de vloer of tegen het deurkader. Ook dat zet spanning op het glas en kan met wat pech tot glasbreuk leiden. Wacht dus niet tot de deur helemaal vastloopt.',
+        ],
+      },
+      {
+        h2: 'Herkent u een van deze klachten?',
+        body: [],
+        list: [
+          'De deur slaat hard dicht of valt te snel toe',
+          'De deur sleept over de vloer of schuurt tegen het kader',
+          'De deur opent of sluit zwaar',
+          'De deur blijft niet meer open staan, of valt niet meer in het slot',
+          'Er ligt olie rond de afdekplaat in de vloer',
+          'Opnieuw afstellen helpt niet meer',
+        ],
+      },
+      {
+        h2: 'Eerst nakijken, dan pas vervangen',
+        body: [
+          'Niet elke vloerveer moet meteen weg. Soms volstaat het om de sluitsnelheid en de eindslag opnieuw af te stellen: het laatste stukje waarmee de deur in het slot valt. Daarom kijken we eerst wat er aan de hand is.',
+          'Lekt de vloerveer olie, of heeft afstellen geen effect meer, dan zijn de onderdelen binnenin versleten. Dan is een nieuwe vloerveer de enige oplossing die blijft duren.',
         ],
       },
       {
@@ -550,6 +662,10 @@ export const services: Service[] = [
       {
         q: 'Moet de vloer open om een vloerveer te vervangen?',
         a: 'Niet altijd. Is de vloerpot nog goed, dan vervangen we alleen de vloerveer. Is de pot doorgeroest, dan halen we hem uit en gieten we een nieuwe in met cement.',
+      },
+      {
+        q: 'Kan een vloerveer afgesteld worden in plaats van vervangen?',
+        a: 'Soms wel. Sluit de deur te snel of valt ze niet goed in het slot, dan helpt het vaak om de sluitsnelheid en de eindslag af te stellen. Lekt de vloerveer olie of helpt afstellen niet meer, dan moet hij vervangen worden.',
       },
       {
         q: 'Is een vloerpomp hetzelfde als een vloerveer?',

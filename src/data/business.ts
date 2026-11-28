@@ -21,6 +21,17 @@ export const business = {
     review: 'https://search.google.com/local/writereview?placeid=ChIJu8XPV9sFwUcROIZrDVI0o-o',
   },
   mapsHref: 'https://www.google.com/maps/place/?q=place_id:ChIJu8XPV9sFwUcROIZrDVI0o-o',
+  /** Coördinaten uit het Google Bedrijfsprofiel */
+  geo: { lat: 50.7275236, lng: 5.2507217 },
+  /**
+   * Werkgebied: actief in heel België, met de focus op ongeveer 30 km rond Heers.
+   * De gemeenten liggen hemelsbreed allemaal binnen 30 km van het adres.
+   */
+  area: {
+    radiusKm: 30,
+    region: 'Haspengouw',
+    towns: ['Sint-Truiden', 'Borgloon', 'Tongeren', 'Landen', 'Hasselt', 'Borgworm'],
+  },
 } as const;
 
 /**
