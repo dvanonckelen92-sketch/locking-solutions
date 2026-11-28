@@ -9,6 +9,7 @@ import Rates from '../../components/Rates.astro';
 import { business } from '../../data/business';
 import { services, getService, type Service } from '../../data/services';
 import Faq from '../../components/Faq.astro';
+import ProductCards from '../../components/ProductCards.astro';
 import { breadcrumbs, faqSchema, serviceSchema } from '../../data/schema';
 import { inline } from '../../data/inline';
 
@@ -69,6 +70,7 @@ const jsonLd = [
             </section>
           ))
         }
+        {service.products && <div class="block"><ProductCards group={service.products} /></div>}
         {service.faq && service.faq.length > 0 && <div class="block"><Faq items={service.faq} /></div>}
         <p class="more">
           Twijfelt u welke oplossing past? <a href={business.phoneHref}>Bel ons</a> of bekijk{' '}

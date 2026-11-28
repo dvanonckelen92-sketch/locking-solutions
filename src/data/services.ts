@@ -4,6 +4,9 @@ import sluitplaat from '../assets/elektrische-sluitplaat-aluminium-deur.jpg';
 import raambeslag from '../assets/raambeslag-oud-en-nieuw.jpg';
 import valdorpel from '../assets/valdorpel-onder-deur.jpg';
 import deurkruk from '../assets/deurkruk-met-sleutels.jpg';
+import domTapkeyPro from '../assets/dom/dom-tapkey-pro-cilinder.webp';
+import domEniqPro from '../assets/dom/dom-eniq-pro-cilinder.webp';
+import domElsPro from '../assets/dom/dom-els-pro-cilinder.webp';
 import { openingRates } from './business';
 
 const [rDag, rAvond, rNacht] = openingRates.periods;
@@ -13,6 +16,24 @@ export interface Section {
   h2: string;
   body: string[];
   list?: string[];
+}
+
+/** Product met foto, bv. de digitale cilinders van DOM. Gegevens van de fabrikant. */
+export interface Product {
+  name: string;
+  text: string;
+  points: string[];
+  image: ImageMetadata;
+  alt: string;
+}
+
+export interface ProductGroup {
+  h2: string;
+  intro: string;
+  items: Product[];
+  /** Eigenschappen die alle producten in de groep delen */
+  shared: string;
+  credit: string;
 }
 
 export interface Faq {
@@ -39,6 +60,7 @@ export interface Service {
   related: string[];
   /** Veelgestelde vragen, zichtbaar op de pagina én als FAQPage in schema.org */
   faq?: Faq[];
+  products?: ProductGroup;
 }
 
 export const services: Service[] = [
@@ -386,6 +408,50 @@ export const services: Service[] = [
       },
     ],
     related: ['elektrische-sloten', 'sloten-en-cilinders'],
+    products: {
+      h2: 'Digitale cilinders van DOM',
+      intro:
+        'Een digitale cilinder vervangt de gewone cilinder in uw slot. Er is geen sleutel meer nodig: de deur opent met uw smartphone of een badge. DOM heeft drie digitale cilinders, elk voor een eigen systeem.',
+      items: [
+        {
+          name: 'DOM Tapkey Pro',
+          text: 'De cilinder voor Tapkey: u beheert hem met de app op uw smartphone.',
+          points: [
+            'Opent met uw smartphone (NFC of Bluetooth) of met een badge',
+            'Badge kwijt? Blokkeer hem in de app en maak een nieuwe aan',
+            'De batterij gaat tot 3 jaar mee en u ziet de status in de app',
+            'Ook als hangslot en als hevelcilinder',
+          ],
+          image: domTapkeyPro,
+          alt: 'Digitale knopcilinder DOM Tapkey Pro in roestvrij staal met groen oplichtende ring en Tapkey-logo',
+        },
+        {
+          name: 'DOM ENiQ Pro',
+          text: 'De cilinder voor het ENiQ-systeem, dat u beheert met de ENiQ-software of -app.',
+          points: [
+            'Opent met Mifare-badges en -kaarten, waaronder DESFire',
+            'Programmeren met software, een masterkaart of een USB-sleutel',
+            'Later online functies nodig? Dan hoeft de cilinder niet vervangen te worden',
+          ],
+          image: domEniqPro,
+          alt: 'Digitale knopcilinder DOM ENiQ Pro in roestvrij staal met DOM-logo op de leesknop',
+        },
+        {
+          name: 'DOM ELS Pro',
+          text: 'De cilinder voor het ELS-systeem, dat werkt met 125 kHz-badges.',
+          points: [
+            'Opent met RFID-badges van 125 kHz, zoals Hitag en EM',
+            'Programmeren met software, een masterkaart, een programmeerkaart of een USB-sleutel',
+            'Draadloos te koppelen via radio (868 MHz)',
+          ],
+          image: domElsPro,
+          alt: 'Digitale knopcilinder DOM ELS Pro in roestvrij staal met groen oplichtende ring',
+        },
+      ],
+      shared:
+        'Alle drie zijn geschikt voor inbraakwerende deuren (SKG3), brandwerende deuren (T90) en buitendeuren (IP65). Ze bestaan als halve en dubbele cilinder en in een uitvoering voor glazen deuren. De batterij vervangt u langs de buitenkant, en er zijn vier afwerkingen: roestvrij staal, zwart, wit en gepolijst messing.',
+      credit: 'Productfoto’s: DOM Security',
+    },
     faq: [
       {
         q: 'Werkt Tapkey zonder internet?',

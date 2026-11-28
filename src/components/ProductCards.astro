@@ -1,0 +1,125 @@
+---
+// Productkaarten met foto, bv. de digitale cilinders van DOM op de pagina toegangscontrole.
+import { Picture } from 'astro:assets';
+import type { ProductGroup } from '../data/services';
+
+interface Props {
+  group: ProductGroup;
+}
+const { group } = Astro.props;
+---
+
+<section class="products reveal" aria-labelledby="products-title">
+  <h2 id="products-title">{group.h2}</h2>
+  <p>{group.intro}</p>
+  <ul class="cards">
+    {
+      group.items.map((p) => (
+        <li class="card">
+          <div class="photo">
+            <Picture
+              src={p.image}
+              alt={p.alt}
+              widths={[240, 400, 600]}
+              sizes="(max-width: 640px) 70vw, 200px"
+              formats={['avif', 'webp']}
+              loading="lazy"
+            />
+          </div>
+          <div class="body">
+            <h3>{p.name}</h3>
+            <p class="text">{p.text}</p>
+            <ul class="points">
+              {p.points.map((pt) => (
+                <li>{pt}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="shared">{group.shared}</p>
+  <p class="credit">{group.credit}</p>
+</section>
+
+<style>
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+  .cards {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    padding: 20px 24px 20px 12px;
+    border: 1.5px solid var(--line-light);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  /* De fabrieksfoto's hebben veel witruimte rond de cilinder: iets inzoomen */
+  .photo {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.35);
+  }
+  h3 {
+    font-size: 1.3rem;
+    margin-bottom: 4px;
+  }
+  .text {
+    margin: 0 0 10px;
+    color: var(--mute-light);
+  }
+  .points {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+  .points li {
+    position: relative;
+    padding: 4px 0 4px 20px;
+  }
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .shared {
+    margin-top: 20px;
+  }
+  .credit {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--mute-light);
+  }
+  @media (max-width: 640px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 16px 18px 20px;
+    }
+    .photo {
+      max-width: 240px;
+      margin-inline: auto;
+    }
+  }
+</style>
