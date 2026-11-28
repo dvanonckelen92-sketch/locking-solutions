@@ -6,11 +6,12 @@ import PageHero from '../components/PageHero.astro';
 import CallCta from '../components/CallCta.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import GoogleReview from '../components/GoogleReview.astro';
 import { business } from '../data/business';
 import { getService } from '../data/services';
 import { breadcrumbs, localBusiness } from '../data/schema';
-import { getLang, pages, servicePath, ui } from '../i18n';
+import { getLang, pages, servicePath, ui, whatsappHref } from '../i18n';
 import van from '../assets/bestelwagen-locking-solutions.jpg';
 
 const lang = getLang(Astro.url);
@@ -68,6 +69,12 @@ const crumbs = [{ name: t.home, path: pages.home[lang] }, { name: t.nav.contact 
         <span class="k">{c.phone}</span>
         <span class="v">{business.phoneDisplay}</span>
       </a>
+      <a class="card" href={whatsappHref(lang, business.whatsapp)} target="_blank" rel="noopener">
+        <span class="icon wa-icon-wrap"><WhatsAppIcon size={26} /></span>
+        <span class="k">{t.whatsapp}</span>
+        <span class="v">{business.phoneDisplay}</span>
+        <span class="hint">{t.whatsappHint}</span>
+      </a>
       <a class="card" href={`mailto:${business.email}`}>
         <span class="icon"><Icon name="mail" /></span>
         <span class="k">{c.email}</span>
@@ -102,6 +109,18 @@ const crumbs = [{ name: t.home, path: pages.home[lang] }, { name: t.nav.contact 
 </Base>
 
 <style>
+  /* Bellen staat bovenaan over de volle breedte; de andere vier kaarten twee bij twee */
+  .card.big {
+    grid-column: 1 / -1;
+  }
+  .wa-icon-wrap {
+    background: #fff !important;
+    border: 1px solid var(--line-light);
+  }
+  .hint {
+    font-size: 0.9rem;
+    color: var(--mute-light);
+  }
   .review-wrap {
     margin-top: clamp(48px, 7vw, 88px);
   }

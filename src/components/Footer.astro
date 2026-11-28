@@ -3,7 +3,8 @@ import Logo from './Logo.astro';
 import GoogleLogo from './GoogleLogo.astro';
 import { areaFor, business, credit } from '../data/business';
 import { getServices } from '../data/services';
-import { getLang, pages, servicePath, ui } from '../i18n';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { getLang, pages, servicePath, ui, whatsappHref } from '../i18n';
 const year = new Date().getFullYear();
 const lang = getLang(Astro.url);
 const t = ui[lang];
@@ -26,6 +27,7 @@ const services = getServices(lang);
       <address>
         <a href={business.phoneHref}>{business.phoneDisplay}</a><br />
         <a href={`mailto:${business.email}`}>{business.email}</a><br />
+        <a class="wa" href={whatsappHref(lang, business.whatsapp)} target="_blank" rel="noopener"><WhatsAppIcon size={16} /> {t.whatsapp}</a><br />
         <a href={business.mapsHref} rel="noopener">{business.street}<br />{business.postalCode} {business.city}</a>
       </address>
       <p class="mute small">{t.vat} {business.vat}</p>
@@ -66,6 +68,11 @@ const services = getServices(lang);
     font-size: 0.97rem;
     background: var(--ink-2); /* iets lichter zand, los van de belstrook erboven */
     border-top: 1px solid var(--line-dark);
+  }
+  .wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .google-links {
     display: flex;

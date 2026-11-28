@@ -9,11 +9,12 @@ import Icon from '../components/Icon.astro';
 import Rates from '../components/Rates.astro';
 import Faq from '../components/Faq.astro';
 import ProductCards from '../components/ProductCards.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { business } from '../data/business';
 import { getService, getServices, serviceKey, type Service } from '../data/services';
 import { breadcrumbs, faqSchema, serviceSchema } from '../data/schema';
 import { inline } from '../data/inline';
-import { getLang, pages, servicePath, ui } from '../i18n';
+import { getLang, pages, servicePath, ui, whatsappHref } from '../i18n';
 
 interface Props {
   service: Service;
@@ -152,6 +153,7 @@ const jsonLd = [
             <dt>{t.interventions}</dt>
             <dd>24/7</dd>
           </dl>
+          <a class="wa" href={whatsappHref(lang, business.whatsapp)} target="_blank" rel="noopener"><WhatsAppIcon size={18} /> {t.whatsapp}</a>
           <a class="mail" href={`mailto:${business.email}`}>{business.email}</a>
         </div>
       </aside>
@@ -276,6 +278,18 @@ const jsonLd = [
   dd {
     margin: 0;
     font-family: var(--font-mono);
+  }
+  .wa {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .wa:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
   }
   .mail {
     font-size: 0.95rem;

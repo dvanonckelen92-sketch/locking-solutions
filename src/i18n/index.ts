@@ -19,7 +19,13 @@ export type PageKey = keyof typeof pages;
 export const servicePath = (lang: Lang, slug: string) =>
   lang === 'nl' ? `/diensten/${slug}` : `/fr/services/${slug}`;
 
-export const htmlLang = { nl: 'nl-BE', fr: 'fr-BE' } as const;
+/** WhatsApp-link met een vooraf ingevuld bericht in de juiste taal. */
+export const whatsappHref = (lang: Lang, number: string) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(
+    lang === 'fr' ? 'Bonjour Locking Solutions, ' : 'Hallo Locking Solutions, '
+  )}`;
+
+export const htmlLang ={ nl: 'nl-BE', fr: 'fr-BE' } as const;
 export const ogLocale = { nl: 'nl_BE', fr: 'fr_BE' } as const;
 
 /** Korte vaste teksten die in meerdere onderdelen terugkomen. */
@@ -43,6 +49,9 @@ export const ui = {
     vat: 'Btw',
     footerAbout: (city: string, region: string) =>
       `Slotenmaker uit ${city}, voor particulieren en bedrijven in ${region} en heel België. Interventies dag en nacht, 7 dagen op 7.`,
+    whatsapp: 'WhatsApp',
+    whatsappAria: 'Stuur ons een bericht via WhatsApp',
+    whatsappHint: 'Stuur gerust een foto van het slot of de deur.',
     googleProfile: 'Ons Google-profiel',
     writeReview: 'Schrijf een review',
     madeBy: 'Website door',
@@ -77,6 +86,9 @@ export const ui = {
     vat: 'TVA',
     footerAbout: (city: string, region: string) =>
       `Serrurier à ${city}, pour particuliers et entreprises en ${region} et dans toute la Belgique. Interventions jour et nuit, 7 jours sur 7.`,
+    whatsapp: 'WhatsApp',
+    whatsappAria: 'Envoyez-nous un message via WhatsApp',
+    whatsappHint: 'N’hésitez pas à envoyer une photo de la serrure ou de la porte.',
     googleProfile: 'Notre profil Google',
     writeReview: 'Laisser un avis',
     madeBy: 'Site web par',

@@ -1,0 +1,183 @@
+---
+// Hero-visual: 3D-demonstratieslot. De bestaande 2D-doorsnede (Cylinder) staat er
+// meteen; zodra de browser WebGL aankan en de pagina geladen is, wordt three.js
+// opgehaald en vervangt het 3D-slot de tekening. Lukt dat niet, dan blijft de 2D-versie.
+import Cylinder from './Cylinder.astro';
+import { getLang, ui } from '../i18n';
+const lang = getLang(Astro.url);
+const t = ui[lang].cylinder;
+const hint = lang === 'fr' ? 'Faites glisser pour tourner' : 'Sleep om te draaien';
+---
+
+<div class="lock3d" data-lock3d>
+  <div class="fallback"><Cylinder /></div>
+  <figure class="three" aria-label={t.title}>
+    <div class="stage" data-stage role="img" aria-label={t.title}></div>
+    <figcaption>
+      <span class="state" data-state>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="words">
+          <span class="locked">{t.locked}</span>
+          <span class="open">{t.open}</span>
+        </span>
+      </span>
+      <span class="hint">{hint}</span>
+      <button type="button" class="replay" data-replay3d>{t.replay}</button>
+    </figcaption>
+  </figure>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-lock3d]');
+  const supportsWebGL = () => {
+    try {
+      const c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      return false;
+    }
+  };
+
+  // Geen 3D (±135 kB) bij databesparing of een trage verbinding: dan blijft de tekening staan
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const slow = !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType ?? ''));
+
+  if (root && !slow && supportsWebGL()) {
+    const start = async () => {
+      try {
+        const { mountLock } = await import('../scripts/lock3d');
+        const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+        const state = root.querySelector<HTMLElement>('[data-state]')!;
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const interactive = matchMedia('(pointer: fine)').matches;
+        root.classList.toggle('can-drag', interactive);
+        const api = mountLock(stage, {
+          reducedMotion,
+          interactive,
+          onState: (open) => state.classList.toggle('is-open', open),
+        });
+        root.classList.add('is-3d');
+        root.querySelector('[data-replay3d]')?.addEventListener('click', () => api.replay());
+      } catch (err) {
+        console.warn('3D-slot niet geladen, 2D-versie blijft staan', err);
+      }
+    };
+    // Pas na het laden, zodat three.js de eerste weergave niet vertraagt
+    const idle = (cb: () => void) =>
+      'requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 300);
+    if (document.readyState === 'complete') idle(start);
+    else addEventListener('load', () => idle(start), { once: true });
+  }
+</script>
+
+<style>
+  .lock3d {
+    position: relative;
+  }
+  .three {
+    display: none;
+    margin: 0;
+  }
+  .is-3d .fallback {
+    display: none;
+  }
+  .is-3d .three {
+    display: block;
+    animation: fade-in 0.5s ease both;
+  }
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 13 / 8;
+  }
+  .stage :global(canvas) {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .can-drag .stage {
+    cursor: grab;
+  }
+  .can-drag .stage:active {
+    cursor: grabbing;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #9aa3a9;
+    box-shadow: 0 0 0 4px rgb(31 37 41 / 0.08);
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .is-open .dot {
+    background: var(--blue);
+    box-shadow: 0 0 0 4px rgb(5 193 237 / 0.2);
+  }
+  .words {
+    display: inline-grid;
+  }
+  .words > span {
+    grid-area: 1 / 1;
+    transition: opacity 0.2s linear;
+  }
+  .open {
+    opacity: 0;
+  }
+  .is-open .open {
+    opacity: 1;
+  }
+  .is-open .locked {
+    opacity: 0;
+  }
+  .hint {
+    display: none;
+    color: var(--mute-dark);
+    font-size: 0.72rem;
+  }
+  .can-drag .hint {
+    display: inline;
+  }
+  .replay {
+    font: inherit;
+    color: var(--mute-dark);
+    background: none;
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    min-height: 40px;
+  }
+  .replay:hover {
+    color: var(--paper);
+    border-color: var(--paper);
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 520px) {
+    .hint {
+      display: none !important;
+    }
+  }
+</style>

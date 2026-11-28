@@ -6,6 +6,8 @@ export const business = {
   ownerRole: 'Zaakvoerder & technieker',
   phoneDisplay: '+32 494 48 66 70',
   phoneHref: 'tel:+32494486670',
+  /** WhatsApp op hetzelfde nummer */
+  whatsapp: '32494486670',
   email: 'info@lockingsolutions.be',
   street: 'Breedpadstraat 44',
   postalCode: '3870',
