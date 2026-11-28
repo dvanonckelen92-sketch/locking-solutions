@@ -85,6 +85,7 @@ const jsonLd = [
   <PageHero crumbs={crumbs} title={service.h1} lede={service.intro}>
     <div class="actions">
       <a class="btn btn-blue" href={business.phoneHref}><Icon name="phone" /> {t.call} {business.phoneDisplay}</a>
+      <a class="btn btn-ghost" href={whatsappHref(lang, business.whatsapp)} target="_blank" rel="noopener"><WhatsAppIcon size={20} /> {t.whatsapp}</a>
       <a class="btn btn-ghost" href={pages.contact[lang]}>{c.contactBtn}</a>
     </div>
   </PageHero>

@@ -9,13 +9,14 @@ import ServiceTag from '../components/ServiceTag.astro';
 import Keyhole from '../components/Keyhole.astro';
 import CallCta from '../components/CallCta.astro';
 import Icon from '../components/Icon.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import Rates from '../components/Rates.astro';
 import GoogleReview from '../components/GoogleReview.astro';
 import Faq from '../components/Faq.astro';
 import { areaFor, business, openingRates } from '../data/business';
 import { getService, getServices } from '../data/services';
 import { faqSchema, localBusiness } from '../data/schema';
-import { getLang, pages, servicePath, ui } from '../i18n';
+import { getLang, pages, servicePath, ui, whatsappHref } from '../i18n';
 import van from '../assets/bestelwagen-locking-solutions.jpg';
 import robbyFace from '../assets/robby-adams-gezicht.jpg';
 
@@ -128,6 +129,7 @@ const c = {
         </p>
         <div class="actions">
           <a class="btn btn-blue" href={business.phoneHref}><Icon name="phone" /> {t.call} {business.phoneDisplay}</a>
+          <a class="btn btn-ghost" href={whatsappHref(lang, business.whatsapp)} target="_blank" rel="noopener"><WhatsAppIcon size={20} /> {t.whatsapp}</a>
           <a class="btn btn-ghost" href={pages.services[lang]}>{c.seeServices} <Icon name="arrow" /></a>
         </div>
       </div>

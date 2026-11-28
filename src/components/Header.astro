@@ -2,7 +2,8 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { business } from '../data/business';
-import { getLang, pages, ui } from '../i18n';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { getLang, pages, ui, whatsappHref } from '../i18n';
 
 interface Props {
   /** Dezelfde pagina in de andere taal; anders de startpagina van die taal */
@@ -39,11 +40,21 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
             </li>
           ))
         }
+        {/* Op kleine schermen staat de taalwissel in het menu in plaats van in de balk */}
+        <li class="lang-item">
+          <a href={altHref} hreflang={other === 'fr' ? 'fr-BE' : 'nl-BE'} lang={other}>
+            {other === 'fr' ? 'Version française' : 'Nederlandse versie'}
+          </a>
+        </li>
       </ul>
     </nav>
 
     <a class="lang" href={altHref} hreflang={other === 'fr' ? 'fr-BE' : 'nl-BE'} lang={other} aria-label={t.switchAria}>
       {t.switchLabel}
+    </a>
+
+    <a class="wa" href={whatsappHref(lang, business.whatsapp)} target="_blank" rel="noopener" aria-label={t.whatsappAria}>
+      <WhatsAppIcon size={26} />
     </a>
 
     <a class="btn btn-blue call" href={business.phoneHref} aria-label={t.callAria(business.phoneDisplay)}>
@@ -135,6 +146,35 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   .lang:hover {
     background: var(--ink-3);
   }
+  .wa {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--line-dark);
+    transition: transform 0.2s var(--ease);
+  }
+  .wa:hover {
+    transform: scale(1.06);
+  }
+  .lang-item {
+    display: none;
+  }
+  .call,
+  .toggle {
+    flex: none;
+  }
+  @media (max-width: 520px) {
+    .bar > .lang {
+      display: none;
+    }
+    .lang-item {
+      display: block;
+    }
+  }
   .call {
     min-height: 46px;
     padding-inline: 1.1rem;
@@ -195,8 +235,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     transform: translateY(-6px) rotate(-45deg);
   }
 
-  /* Vier menu-items, taalknop en belknop passen pas vanaf ongeveer 1040px naast elkaar */
-  @media (max-width: 1040px) {
+  /* Vier menu-items, taalknop, WhatsApp en belknop passen pas vanaf ongeveer 1120px naast elkaar */
+  @media (max-width: 1120px) {
     .bar {
       gap: 10px;
       min-height: 68px;

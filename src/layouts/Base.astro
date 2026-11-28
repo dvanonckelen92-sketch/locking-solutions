@@ -3,7 +3,6 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { business } from '../data/business';
 import { getLang, htmlLang, ogLocale, ui, type Lang } from '../i18n';
 import van from '../assets/bestelwagen-locking-solutions.jpg';
@@ -72,6 +71,5 @@ const other: Lang = lang === 'nl' ? 'fr' : 'nl';
       <slot />
     </main>
     <Footer />
-    <WhatsAppFloat />
   </body>
 </html>
