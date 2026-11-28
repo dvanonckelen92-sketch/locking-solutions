@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import GoogleLogo from './GoogleLogo.astro';
 import { business, credit } from '../data/business';
 import { services } from '../data/services';
 const year = new Date().getFullYear();
@@ -11,6 +12,10 @@ const year = new Date().getFullYear();
       <Logo />
       <p class="mute">
         Slotenmaker uit {business.city}, voor particulieren en bedrijven. Interventies dag en nacht, 7 dagen op 7.
+      </p>
+      <p class="google-links">
+        <a href={business.google.profile} target="_blank" rel="noopener"><GoogleLogo size={18} /> Ons Google-profiel</a>
+        <a href={business.google.review} target="_blank" rel="noopener">Schrijf een review</a>
       </p>
     </div>
 
@@ -44,7 +49,7 @@ const year = new Date().getFullYear();
 
   <div class="wrap base">
     <p>© {year} {business.name}</p>
-    <p><a href="/over-ons">Over ons</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacyverklaring</a></p>
+    <p><a href="/over-ons">Over ons</a> · <a href="/samenwerking">Samenwerking</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacyverklaring</a></p>
     <p class="credit">Website door <a href={credit.url} rel="nofollow">{credit.name}</a></p>
   </div>
 </footer>
@@ -56,6 +61,21 @@ const year = new Date().getFullYear();
     font-size: 0.97rem;
     background: var(--ink-2); /* iets lichter zand, los van de belstrook erboven */
     border-top: 1px solid var(--line-dark);
+  }
+  .google-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 18px;
+    font-size: 0.93rem;
+  }
+  .google-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-underline-offset: 4px;
   }
   .grid {
     display: grid;

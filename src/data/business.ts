@@ -13,9 +13,14 @@ export const business = {
   country: 'BE',
   vat: 'BE 1003 409 075',
   url: 'https://lockingsolutions.be',
+  /** Kantooruren. Telefonisch bereikbaar is de zaak 24/7, zoals in het Bedrijfsprofiel. */
   hours: { label: 'Ma–Vr', opens: '07:30', closes: '18:30' },
-  mapsHref:
-    'https://www.google.com/maps/search/?api=1&query=Breedpadstraat+44%2C+3870+Heers',
+  /** Google Bedrijfsprofiel (place ID gecontroleerd op 28/11/2026). */
+  google: {
+    profile: 'https://www.google.com/maps/place/?q=place_id:ChIJu8XPV9sFwUcROIZrDVI0o-o',
+    review: 'https://search.google.com/local/writereview?placeid=ChIJu8XPV9sFwUcROIZrDVI0o-o',
+  },
+  mapsHref: 'https://www.google.com/maps/place/?q=place_id:ChIJu8XPV9sFwUcROIZrDVI0o-o',
 } as const;
 
 /**

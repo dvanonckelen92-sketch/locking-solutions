@@ -1,6 +1,18 @@
 ---
 import Icon from './Icon.astro';
 
+interface Props {
+  /** Vooraf gekozen klanttype, bv. op de samenwerkingspagina */
+  preset?: string;
+}
+const { preset = '' } = Astro.props;
+const clientTypes = [
+  'Particulier',
+  'Bedrijf of handelszaak',
+  'Vastgoedkantoor of syndicus',
+  'Aannemer',
+];
+
 // Netlify Forms: Netlify vindt dit formulier bij de deploy in de gebouwde HTML
 // (data-netlify + name) en mailt inzendingen door. Instellen van het
 // ontvangstadres gebeurt in Netlify: Site configuration > Forms > Form notifications.
@@ -31,10 +43,18 @@ import Icon from './Icon.astro';
         <input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" />
       </label>
     </div>
-    <label>
-      <span>E-mail</span>
-      <input name="email" type="email" autocomplete="email" spellcheck="false" required />
-    </label>
+    <div class="row">
+      <label>
+        <span>E-mail</span>
+        <input name="email" type="email" autocomplete="email" spellcheck="false" required />
+      </label>
+      <label>
+        <span>Ik ben</span>
+        <select name="type">
+          {clientTypes.map((t) => <option selected={t === preset}>{t}</option>)}
+        </select>
+      </label>
+    </div>
     <label>
       <span>Uw vraag</span>
       <textarea name="bericht" rows="5" required></textarea>
@@ -123,6 +143,7 @@ import Icon from './Icon.astro';
     color: var(--mute-light);
   }
   input,
+  select,
   textarea {
     font: inherit;
     font-weight: 400;
@@ -139,10 +160,12 @@ import Icon from './Icon.astro';
     resize: vertical;
   }
   input:hover,
+  select:hover,
   textarea:hover {
     border-color: rgb(31 37 41 / 0.4);
   }
   input:focus-visible,
+  select:focus-visible,
   textarea:focus-visible {
     outline: none;
     border-color: var(--ink);

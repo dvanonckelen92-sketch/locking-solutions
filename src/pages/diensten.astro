@@ -13,7 +13,7 @@ const other = services.filter((s) => !s.urgent);
 
 <Base
   title="Diensten: deur openen, sloten en meer"
-  description="Alle diensten van Locking Solutions: deuren openen 24/7, herstelling na inbraak, sloten en cilinders, ramen, elektrische sloten, automatisatie en parlofonie."
+  description="Alle diensten van Locking Solutions: deur openen 24/7, inbraak en glasbreuk, sloten, vloerveren, toegangscontrole, automatisatie en parlofonie."
   jsonLd={[breadcrumbs(crumbs)]}
 >
   <PageHero
@@ -43,6 +43,11 @@ const other = services.filter((s) => !s.urgent);
           {other.map((s) => <ServiceTag service={s} index={services.indexOf(s)} />)}
         </ul>
       </div>
+
+      <p class="b2b">
+        Werkt u voor een vastgoedkantoor, als syndicus of als aannemer? Lees hoe we
+        <a class="inline-link" href="/samenwerking">samenwerken met vastgoed en bouw</a>.
+      </p>
     </div>
   </section>
 
@@ -52,6 +57,12 @@ const other = services.filter((s) => !s.urgent);
 <style>
   .group + .group {
     margin-top: clamp(64px, 9vw, 112px);
+  }
+  .b2b {
+    margin-top: clamp(48px, 7vw, 80px);
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+    max-width: 70ch;
   }
   .group-head {
     margin-bottom: 32px;

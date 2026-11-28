@@ -8,7 +8,9 @@ import Icon from '../../components/Icon.astro';
 import Rates from '../../components/Rates.astro';
 import { business } from '../../data/business';
 import { services, getService, type Service } from '../../data/services';
-import { breadcrumbs, serviceSchema } from '../../data/schema';
+import Faq from '../../components/Faq.astro';
+import { breadcrumbs, faqSchema, serviceSchema } from '../../data/schema';
+import { inline } from '../../data/inline';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
@@ -22,13 +24,18 @@ const crumbs = [
   { name: service.name },
 ];
 const related = service.related.map(getService);
+const jsonLd = [
+  serviceSchema(service.name, service.description, path, service.slug === 'deur-openen'),
+  breadcrumbs(crumbs),
+  ...(service.faq?.length ? [faqSchema(service.faq)] : []),
+];
 ---
 
 <Base
   title={service.seoTitle}
   description={service.description}
   ogImage={service.image?.src}
-  jsonLd={[serviceSchema(service.name, service.description, path, service.slug === 'deur-openen'), breadcrumbs(crumbs)]}
+  jsonLd={jsonLd}
 >
   <PageHero crumbs={crumbs} title={service.h1} lede={service.intro}>
     <div class="actions">
@@ -53,15 +60,16 @@ const related = service.related.map(getService);
           service.sections.map((s) => (
             <section class="block reveal">
               <h2>{s.h2}</h2>
-              {s.body.map((p) => <p>{p}</p>)}
+              {s.body.map((p) => <p set:html={inline(p)} />)}
               {s.list && (
                 <ul class="checks">
-                  {s.list.map((li) => <li>{li}</li>)}
+                  {s.list.map((li) => <li set:html={inline(li)} />)}
                 </ul>
               )}
             </section>
           ))
         }
+        {service.faq && service.faq.length > 0 && <div class="block"><Faq items={service.faq} /></div>}
         <p class="more">
           Twijfelt u welke oplossing past? <a href={business.phoneHref}>Bel ons</a> of bekijk{' '}
           {related.map((r, i) => (

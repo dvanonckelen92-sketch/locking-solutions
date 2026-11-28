@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import CallCta from '../components/CallCta.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
+import GoogleReview from '../components/GoogleReview.astro';
 import { business } from '../data/business';
 import { breadcrumbs, localBusiness } from '../data/schema';
 import van from '../assets/bestelwagen-locking-solutions.jpg';
@@ -62,12 +63,18 @@ const imageUrl = new URL(vanImg.src, Astro.site).href;
       <ContactForm />
       <p class="legal mute">{business.name} · {business.street}, {business.postalCode} {business.city} · Btw {business.vat}</p>
     </div>
+    <div class="wrap review-wrap">
+      <GoogleReview />
+    </div>
   </section>
 
   <CallCta title="Liever meteen iemand aan de lijn?" />
 </Base>
 
 <style>
+  .review-wrap {
+    margin-top: clamp(48px, 7vw, 88px);
+  }
   .hero-links {
     margin-top: 20px;
     max-width: 60ch;

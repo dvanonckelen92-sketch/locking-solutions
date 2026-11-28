@@ -4,11 +4,21 @@ import sluitplaat from '../assets/elektrische-sluitplaat-aluminium-deur.jpg';
 import raambeslag from '../assets/raambeslag-oud-en-nieuw.jpg';
 import valdorpel from '../assets/valdorpel-onder-deur.jpg';
 import deurkruk from '../assets/deurkruk-met-sleutels.jpg';
+import { openingRates } from './business';
 
+const [rDag, rAvond, rNacht] = openingRates.periods;
+
+/** Body- en lijstteksten mogen interne links bevatten als [ankertekst](/pad). */
 export interface Section {
   h2: string;
   body: string[];
   list?: string[];
+}
+
+export interface Faq {
+  q: string;
+  /** Kort antwoord van 1 tot 3 zinnen. Mag interne links bevatten. */
+  a: string;
 }
 
 export interface Service {
@@ -27,6 +37,8 @@ export interface Service {
   /** Is dit een dienst die ook buiten de kantooruren loopt? */
   urgent?: boolean;
   related: string[];
+  /** Veelgestelde vragen, zichtbaar op de pagina én als FAQPage in schema.org */
+  faq?: Faq[];
 }
 
 export const services: Service[] = [
@@ -63,11 +75,29 @@ export const services: Service[] = [
       {
         h2: 'Sleutel gestolen? Laat de cilinder vervangen',
         body: [
-          'Wie uw sleutel heeft, kan uw deur openen. Bij diefstal of verlies samen met uw adres raden we aan de cilinder meteen te laten vervangen. Dat kan tijdens dezelfde interventie. Meer uitleg vindt u bij sloten en cilinders.',
+          'Wie uw sleutel heeft, kan uw deur openen. Bij diefstal of verlies samen met uw adres raden we aan de cilinder meteen te laten vervangen. Dat kan tijdens dezelfde interventie. Meer uitleg vindt u bij [sloten en cilinders](/diensten/sloten-en-cilinders).',
         ],
       },
     ],
     related: ['herstelling-na-inbraak', 'sloten-en-cilinders'],
+    faq: [
+      {
+        q: 'Wordt mijn slot altijd kapotgemaakt?',
+        a: 'Nee. Een deur die enkel dichtgevallen is, krijgen we meestal open zonder schade. Is de deur op slot gedraaid, de sleutel afgebroken of het slot defect, dan moet de cilinder soms uitgeboord of vervangen worden. Dat zeggen we u vooraf.',
+      },
+      {
+        q: 'Wat kost een deur openen ’s nachts of in het weekend?',
+        a: `’s Nachts (${rNacht.when}) betaalt u € ${rNacht.price} excl. btw voor het eerste uur. ’s Avonds is dat € ${rAvond.price}, tijdens de werkuren € ${rDag.price}. Binnen ${openingRates.radiusKm} km rond Heers komen er geen verplaatsingskosten bij.`,
+      },
+      {
+        q: 'Kan mijn deur dezelfde dag weer op slot?',
+        a: 'Ja. Na onze interventie kan de deur altijd minstens met een tijdelijk slot weer afgesloten worden. Moet een slot besteld worden, dan komen we terug om het definitief te herstellen.',
+      },
+      {
+        q: 'Betaal ik 6% of 21% btw?',
+        a: 'Voor een privéwoning ouder dan 10 jaar geldt 6% btw, voor een woning jonger dan 10 jaar 21%. Voor een bedrijfspand is het 21%.',
+      },
+    ],
   },
   {
     slug: 'herstelling-na-inbraak',
@@ -106,7 +136,65 @@ export const services: Service[] = [
         ],
       },
     ],
-    related: ['deur-openen', 'ramen-en-schuiframen'],
+    related: ['deur-openen', 'glasbreuk'],
+    faq: [
+      {
+        q: 'Wat moet ik doen na een inbraak?',
+        a: 'Verwittig de politie, maak foto’s van de schade voor er iets hersteld wordt en bel ons om de woning of zaak weer af te sluiten. Bewaar de factuur van de herstelling voor uw verzekeraar.',
+      },
+      {
+        q: 'Is er een ruit gebroken bij de inbraak?',
+        a: 'Dan maken we de opening eerst tijdelijk dicht en vervangen we daarna het glas. Meer daarover leest u bij [glasbreuk](/diensten/glasbreuk).',
+      },
+    ],
+  },
+  {
+    slug: 'glasbreuk',
+    name: 'Glasbreuk',
+    seoTitle: 'Glasbreuk herstellen na inbraak of storm',
+    description:
+      'Ruit gebroken na een inbraak of storm? Locking Solutions maakt de opening tijdelijk dicht, bijvoorbeeld met een houten paneel, en vervangt de beglazing.',
+    h1: 'Ruit gebroken? Eerst dicht, daarna nieuw glas.',
+    short: 'Na inbraak of storm: tijdelijk dichtmaken en de beglazing vervangen.',
+    intro:
+      'Een ingeslagen ruit na een inbraak of een raam dat sneuvelde tijdens een storm: dan moet de opening eerst weer dicht. Locking Solutions stabiliseert de opening tijdelijk, bijvoorbeeld met een houten paneel, en vervangt daarna de beglazing.',
+    sections: [
+      {
+        h2: 'Eerst tijdelijk dichtmaken',
+        body: [
+          'De eerste zorg is dat uw woning of zaak weer afgesloten is. We plaatsen een houten paneel of een andere tijdelijke afsluiting in de opening, zodat niemand binnen kan en het niet binnenregent. Meteen daarna meten we de opening op voor het nieuwe glas.',
+        ],
+      },
+      {
+        h2: 'Beglazing vervangen',
+        body: [
+          'Zodra het nieuwe glas klaar is, komen we terug om het te plaatsen. Is er ook schade aan het slot, het raambeslag of de deur, dan herstellen we dat in dezelfde beurt. Na een inbraak leest u bij [herstelling na inbraak](/diensten/herstelling-na-inbraak) wat we nog meer nakijken.',
+        ],
+      },
+      {
+        h2: 'Voor uw verzekering',
+        body: [
+          'Maak foto’s van de schade voor er iets opgeruimd wordt en bewaar de factuur van de herstelling. Bij een inbraak verwittigt u ook de politie.',
+        ],
+      },
+      {
+        h2: 'Glazen deur die steeds harder dichtslaat?',
+        body: [
+          'Een versleten vloerveer is een bekende oorzaak van glasbreuk bij glazen deuren. Een deur die ongeremd dichtslaat of over de vloer sleept, laat u dus best op tijd nakijken. Zie [vloerveer glazen deur](/diensten/vloerveer-glazen-deur).',
+        ],
+      },
+    ],
+    related: ['herstelling-na-inbraak', 'vloerveer-glazen-deur'],
+    faq: [
+      {
+        q: 'Wat doe ik eerst als een ruit gebroken is?',
+        a: 'Blijf weg van de scherven en neem foto’s voor uw verzekering. Bel ons daarna: we maken de opening eerst tijdelijk dicht, zodat de woning weer afgesloten is.',
+      },
+      {
+        q: 'Kan het glas meteen vervangen worden?',
+        a: 'Meestal niet, want nieuw glas wordt op maat gemaakt. Daarom sluiten we de opening eerst tijdelijk af, bijvoorbeeld met een houten paneel, en plaatsen we het glas zodra het klaar is.',
+      },
+    ],
   },
   {
     slug: 'sloten-en-cilinders',
@@ -133,7 +221,7 @@ export const services: Service[] = [
       {
         h2: 'Mechanische en elektronische sloten',
         body: [
-          'Naast klassieke mechanische sloten plaatsen we ook elektronische sloten, waarbij u de deur opent met een code, badge of een signaal van de parlofoon. Dat is handig voor bedrijven waar veel mensen in en uit gaan, of voor wie geen sleutels meer wil bijmaken.',
+          'Naast klassieke mechanische sloten plaatsen we ook elektronische sloten, waarbij u de deur opent met een code, badge of een signaal van de parlofoon. Dat is handig voor bedrijven waar veel mensen in en uit gaan, of voor wie geen sleutels meer wil bijmaken. Met [DOM Tapkey](/diensten/toegangscontrole) wordt uw smartphone de sleutel.',
         ],
       },
       {
@@ -147,7 +235,21 @@ export const services: Service[] = [
         ],
       },
     ],
-    related: ['elektrische-sloten', 'atelier'],
+    related: ['toegangscontrole', 'atelier'],
+    faq: [
+      {
+        q: 'Wanneer moet ik een slot of cilinder vervangen?',
+        a: 'Bij een verhuis, na verlies of diefstal van een sleutel, na een inbraakpoging, of als de sleutel stroef draait of blijft haken.',
+      },
+      {
+        q: 'Wat is het verschil tussen een standaardcilinder en een veiligheidscilinder?',
+        a: 'Een veiligheidscilinder is beter bestand tegen openboren, trekken en manipulatie. Voor een voordeur of bedrijfspand raden we hem aan. Voor een binnendeur of berging volstaat een standaardcilinder.',
+      },
+      {
+        q: 'Wat is een meerpuntsslot?',
+        a: 'Een slot dat de deur op meerdere hoogtes tegelijk vergrendelt, bijvoorbeeld boven, in het midden en onder. Zo is de deur veel moeilijker te forceren.',
+      },
+    ],
   },
   {
     slug: 'ramen-en-schuiframen',
@@ -206,7 +308,7 @@ export const services: Service[] = [
         h2: 'Welk systeem past bij uw deur?',
         body: [
           'Een elektrische sluitplaat in het kozijn is de eenvoudigste oplossing: het slot in de deur blijft, de sluitplaat laat los op een signaal. Een motorslot vergrendelt de deur zelf op meerdere punten en sluit automatisch af. Een elektromagneet houdt een deur dicht zolang er stroom op staat, wat vaak gebruikt wordt bij nooduitgangen en toegangscontrole.',
-          'Welke het beste is, hangt af van de deur, het gebruik en de koppeling met parlofonie of toegangscontrole. Dat bekijken we ter plaatse.',
+          'Welke het beste is, hangt af van de deur, het gebruik en de koppeling met [parlofonie](/diensten/video-parlofonie) of [toegangscontrole](/diensten/toegangscontrole). Dat bekijken we ter plaatse.',
         ],
       },
       {
@@ -216,18 +318,99 @@ export const services: Service[] = [
         ],
       },
     ],
-    related: ['video-parlofonie', 'deurdrangers'],
+    related: ['toegangscontrole', 'video-parlofonie'],
+    faq: [
+      {
+        q: 'Mijn elektrische deur gaat niet meer open. Ligt het aan het slot?',
+        a: 'Niet altijd. Het kan ook aan de sluitplaat, de voeding, de bekabeling of de bediening liggen. Dat zoeken we ter plaatse uit.',
+      },
+    ],
+  },
+  {
+    slug: 'toegangscontrole',
+    name: 'Toegangscontrole',
+    seoTitle: 'Toegangscontrole met DOM Tapkey',
+    description:
+      'Deuren openen met uw smartphone of badge? Locking Solutions plaatst DOM Tapkey: digitale cilinders, deurbeslag en wandlezers, beheerd via een app.',
+    h1: 'Uw smartphone als sleutel, met DOM Tapkey.',
+    short: 'Digitale cilinders, deurbeslag en wandlezers. Toegang geven via een app.',
+    intro:
+      'Met DOM Tapkey opent u deuren met uw smartphone of een badge, en geeft u anderen toegang zonder een sleutel bij te maken. Locking Solutions plaatst het systeem in woningen, appartementsgebouwen, kantoren en vakantiewoningen.',
+    sections: [
+      {
+        h2: 'Hoe het werkt',
+        body: [
+          'U beheert alles in de gratis Tapkey-app, of in het webportaal op pc of tablet. Daar geeft u iemand toegang, onbeperkt of enkel voor bepaalde dagen, uren en deuren. Intrekken gaat even snel.',
+          'De sloten werken op zichzelf. Een deur opent met de smartphone, ook zonder internetverbinding, of met een badge. In het logboek ziet u wie welke deur wanneer geopend heeft.',
+        ],
+      },
+      {
+        h2: 'Waarom geen gewone sleutels meer',
+        body: [],
+        list: [
+          'Geen risico meer bij een verloren of gestolen sleutel: u trekt de toegang in de app in',
+          'Niet gebonden aan één toestel: u logt in op elke smartphone, pc of tablet',
+          'Tijdelijke toegang voor een poetshulp, vakman of gast, zonder sleuteloverdracht',
+          'Toegang geven kan ook vanuit Google Agenda',
+          'De communicatie tussen app en slot is end-to-end versleuteld',
+        ],
+      },
+      {
+        h2: 'Voor welke deuren',
+        body: ['Tapkey bestaat voor heel wat toepassingen. Een paar voorbeelden:'],
+        list: [
+          'Woning en vakantiewoning: voordeur, garage en tuinpoort',
+          'Appartementsgebouwen: inkom en gemeenschappelijke delen, met tijdelijke toegang voor leveranciers en vakmensen',
+          'Kantoren en kleine ondernemingen: wie mag waar binnen, en wanneer',
+          'Flexplekken en coworking: vergaderzalen en lockers',
+          'Hekwerk, kluisjes en brievenbussen',
+        ],
+      },
+      {
+        h2: 'Welke onderdelen er zijn',
+        body: [],
+        list: [
+          'Digitale knopcilinders, ook in een Pro-uitvoering die aan beide zijden gecontroleerd is',
+          'Digitale halve cilinders',
+          'Digitaal deurbeslag (DOM Tapkey Guard en Guard S)',
+          'Wandlezers (Access Manager en Hisec)',
+          'Hangsloten',
+          'Lockersloten (DOM Tapkey LoQ)',
+        ],
+      },
+      {
+        h2: 'Wat past bij uw deur?',
+        body: [
+          'Welk onderdeel bij uw deur past, bekijken we ter plaatse. Heeft de deur al een [elektrisch slot](/diensten/elektrische-sloten) of een parlofoon, dan stemmen we Tapkey daarop af.',
+        ],
+      },
+    ],
+    related: ['elektrische-sloten', 'sloten-en-cilinders'],
+    faq: [
+      {
+        q: 'Werkt Tapkey zonder internet?',
+        a: 'Ja. De deur opent met de smartphone, ook zonder internetverbinding. U kan ook een badge gebruiken.',
+      },
+      {
+        q: 'Wat als ik mijn smartphone verlies?',
+        a: 'U bent niet aan één toestel gebonden. U logt in op een ander toestel, een pc of een tablet en trekt de toegang van het verloren toestel in.',
+      },
+      {
+        q: 'Kan ik iemand tijdelijk toegang geven?',
+        a: 'Ja. U geeft toegang voor bepaalde dagen, uren en deuren, en trekt ze weer in wanneer u wilt. Handig voor een poetshulp, een vakman of de huurder van een vakantiewoning.',
+      },
+    ],
   },
   {
     slug: 'deurdrangers',
-    name: 'Deurdrangers en vloerveren',
-    seoTitle: 'Deurdranger of vloerveer plaatsen',
+    name: 'Deurdrangers',
+    seoTitle: 'Deurdranger plaatsen of herstellen',
     description:
-      'Deurdranger, deursluiter of vloerveer plaatsen of herstellen? Locking Solutions werkt met mechanische en gemotoriseerde deurdrangers. Bel ons.',
-    h1: 'Deurdrangers, deursluiters en vloerveren.',
-    short: 'Mechanische en gemotoriseerde deurdrangers en vloerveren.',
+      'Deurdranger of deursluiter plaatsen, afstellen of herstellen? Locking Solutions werkt met mechanische en gemotoriseerde deurdrangers. Bel ons.',
+    h1: 'Deurdrangers en deursluiters.',
+    short: 'Mechanische en gemotoriseerde deurdrangers en deursluiters.',
     intro:
-      'Een deurdranger zorgt dat een deur vanzelf en gecontroleerd dichtgaat. Locking Solutions plaatst, regelt en herstelt mechanische en gemotoriseerde deurdrangers, deursluiters en vloerveren.',
+      'Een deurdranger zorgt dat een deur vanzelf en gecontroleerd dichtgaat. Locking Solutions plaatst, regelt en herstelt mechanische en gemotoriseerde deurdrangers en deursluiters.',
     image: {
       src: valdorpel,
       alt: 'Witte binnendeur met een valdorpel tegen tocht onderaan de deur',
@@ -237,7 +420,7 @@ export const services: Service[] = [
       {
         h2: 'Mechanisch of gemotoriseerd',
         body: [
-          'Een mechanische deurdranger boven op de deur volstaat voor de meeste deuren. Bij zware deuren, glazen deuren of plaatsen waar de deur er strak uit moet zien, is een vloerveer in de vloer een betere keuze. Een gemotoriseerde deurdranger opent de deur ook, wat handig is voor rolstoelgebruikers of in drukke gebouwen.',
+          'Een mechanische deurdranger boven op de deur volstaat voor de meeste deuren. Bij zware deuren, glazen deuren of plaatsen waar de deur er strak uit moet zien, is een vloerveer in de vloer een betere keuze. Daarover leest u meer bij [vloerveer glazen deur](/diensten/vloerveer-glazen-deur). Een gemotoriseerde deurdranger opent de deur ook, wat handig is voor rolstoelgebruikers of in drukke gebouwen.',
         ],
       },
       {
@@ -248,7 +431,65 @@ export const services: Service[] = [
         ],
       },
     ],
-    related: ['automatisatie', 'elektrische-sloten'],
+    related: ['vloerveer-glazen-deur', 'automatisatie'],
+  },
+  {
+    slug: 'vloerveer-glazen-deur',
+    name: 'Vloerveer glazen deur',
+    seoTitle: 'Vloerveer glazen deur herstellen',
+    description:
+      'Glazen deur die hard dichtslaat of over de vloer sleept? Locking Solutions herstelt en vervangt vloerveren en vloerpotten, vooral van DormaKaba.',
+    h1: 'Glazen deur die dichtslaat of sleept? Wij herstellen de vloerveer.',
+    short: 'Glazen deur die dichtslaat of sleept. Vloerveer en vloerpot herstellen of vervangen.',
+    intro:
+      'Een glazen winkel- of kantoordeur hangt meestal op een vloerveer, ook wel vloerpomp genoemd: het mechanisme in de vloer dat de deur gecontroleerd laat dichtgaan. Begeeft die het, dan merkt u dat op twee manieren. De deur slaat ongeremd dicht, of ze zakt door en sleept over de vloer. Locking Solutions herstelt en vervangt vloerveren, vooral van DormaKaba.',
+    sections: [
+      {
+        h2: 'Olielekkage: de deur slaat ongeremd dicht',
+        body: [
+          'Een vloerveer remt de deur af met olie. Lekt die olie weg, dan verliest hij na verloop van tijd zijn rem en slaat de deur steeds harder dicht. Bij een glazen deur is dat meer dan lawaai: elke klap belast het glas, en op den duur kan het breken.',
+        ],
+      },
+      {
+        h2: 'Verzakking: de deur sleept over de vloer of tegen het kader',
+        body: [
+          'Zakt de deur door, dan schuurt ze over de vloer of tegen het deurkader. Ook dat zet spanning op het glas en kan met wat pech tot glasbreuk leiden. Wacht dus niet tot de deur helemaal vastloopt.',
+        ],
+      },
+      {
+        h2: 'Doorgeroeste vloerpot vervangen',
+        body: [
+          'De vloerveer zit in een houder in de vloer, de vloerpot. Vaak is die vloerpot doorgeroest. Dan volstaat een nieuwe vloerveer niet: we halen de oude pot uit, plaatsen een nieuwe en gieten die opnieuw in met cement. Bij een oud model passen we de vloerpot aan of vervangen we hem.',
+          'Na de installatie gieten we meestal een opvulmassa in de vloerpot, een waterkerende gel. Die houdt vocht buiten, zodat de pot niet opnieuw roest, en houdt de vloerveer op de juiste plaats.',
+        ],
+      },
+      {
+        h2: 'Vooral DormaKaba',
+        body: [
+          'We werken vooral met vloerveren van DormaKaba. Hebt u een ander merk of weet u het niet, stuur dan een foto van de deur en van de afdekplaat in de vloer. Dan zeggen we wat mogelijk is.',
+          'Is het glas al gebroken? Dan maken we de opening eerst [tijdelijk dicht](/diensten/glasbreuk).',
+        ],
+      },
+    ],
+    related: ['glasbreuk', 'deurdrangers'],
+    faq: [
+      {
+        q: 'Waarom slaat mijn glazen deur ineens hard dicht?',
+        a: 'Meestal lekt de vloerveer olie, waardoor hij de deur niet meer afremt. Laat hem snel nakijken, want elke klap belast het glas.',
+      },
+      {
+        q: 'Waarom sleept mijn glazen deur over de vloer?',
+        a: 'De deur is verzakt, vaak omdat de vloerveer versleten of de vloerpot doorgeroest is. Een sleepende deur zet spanning op het glas.',
+      },
+      {
+        q: 'Moet de vloer open om een vloerveer te vervangen?',
+        a: 'Niet altijd. Is de vloerpot nog goed, dan vervangen we alleen de vloerveer. Is de pot doorgeroest, dan halen we hem uit en gieten we een nieuwe in met cement.',
+      },
+      {
+        q: 'Is een vloerpomp hetzelfde als een vloerveer?',
+        a: 'Ja. Beide woorden worden gebruikt voor het mechanisme in de vloer dat een glazen deur gecontroleerd laat dichtgaan.',
+      },
+    ],
   },
   {
     slug: 'automatisatie',
@@ -335,6 +576,12 @@ export const services: Service[] = [
       },
     ],
     related: ['sloten-en-cilinders', 'ramen-en-schuiframen'],
+    faq: [
+      {
+        q: 'Kan ik elke sleutel laten bijmaken?',
+        a: 'Gewone sleutels wel. Voor een sleutel van een beveiligd sluitsysteem is het eigendomscertificaat of de sleutelkaart nodig.',
+      },
+    ],
   },
 ];
 

@@ -9,9 +9,11 @@ import Keyhole from '../components/Keyhole.astro';
 import CallCta from '../components/CallCta.astro';
 import Icon from '../components/Icon.astro';
 import Rates from '../components/Rates.astro';
+import GoogleReview from '../components/GoogleReview.astro';
+import Faq from '../components/Faq.astro';
 import { business } from '../data/business';
 import { services, getService } from '../data/services';
-import { localBusiness } from '../data/schema';
+import { faqSchema, localBusiness } from '../data/schema';
 import van from '../assets/bestelwagen-locking-solutions.jpg';
 import robbyFace from '../assets/robby-adams-gezicht.jpg';
 
@@ -21,13 +23,23 @@ const imageUrl = new URL(vanImg.src, Astro.site).href;
 const work = ['sloten-en-cilinders', 'elektrische-sloten', 'ramen-en-schuiframen', 'deurdrangers']
   .map(getService)
   .filter((s) => s.image);
+
+// De vijf vragen die we het vaakst krijgen, overgenomen van de dienstpagina's.
+const pick = (slug: string, i: number) => getService(slug).faq![i];
+const homeFaq = [
+  pick('deur-openen', 0),
+  pick('deur-openen', 1),
+  pick('deur-openen', 2),
+  pick('vloerveer-glazen-deur', 0),
+  pick('toegangscontrole', 0),
+];
 ---
 
 <Base
   title="Slotenmaker Heers, 24/7 | Locking Solutions"
   fullTitle
   description="Slotenmaker in Heers voor particulieren en bedrijven. Deur openen, sloten vervangen en herstellen na inbraak, 24/7. Actief in heel België."
-  jsonLd={[localBusiness(imageUrl)]}
+  jsonLd={[localBusiness(imageUrl), faqSchema(homeFaq)]}
 >
   <section class="hero dark">
     <HeroMark class="home-mark" />
@@ -131,6 +143,18 @@ const work = ['sloten-en-cilinders', 'elektrische-sloten', 'ramen-en-schuiframen
     </div>
   </section>
 
+  <section class="section home-faq">
+    <div class="wrap faq-wrap">
+      <Faq items={homeFaq} />
+    </div>
+  </section>
+
+  <section class="section review-band">
+    <div class="wrap">
+      <GoogleReview />
+    </div>
+  </section>
+
   <CallCta />
 </Base>
 
@@ -192,6 +216,12 @@ const work = ['sloten-en-cilinders', 'elektrische-sloten', 'ramen-en-schuiframen
     padding: 0;
   }
 
+  .review-band {
+    padding-top: 0;
+  }
+  .faq-wrap {
+    max-width: 900px;
+  }
   .rates-inner {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;

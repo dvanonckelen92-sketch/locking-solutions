@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
   const lines = [
     `# ${business.name}`,
     '',
-    `> Slotenmaker uit ${business.city} (België) voor particulieren en bedrijven, actief in heel België. Interventies 24/7; kantoor ${business.hours.label} ${business.hours.opens}–${business.hours.closes}.`,
+    `> Slotenmaker uit ${business.city} (België) voor particulieren en bedrijven, actief in heel België. Telefonisch bereikbaar en interventies 24/7; kantoor ${business.hours.label} ${business.hours.opens}–${business.hours.closes}.`,
     '',
     `- Telefoon: ${business.phoneDisplay}`,
     `- E-mail: ${business.email}`,
@@ -30,7 +30,9 @@ export const GET: APIRoute = () => {
     '## Meer',
     '',
     `- [Over ons](${business.url}/over-ons)`,
+    `- [Samenwerking met vastgoedkantoren, syndici en aannemers](${business.url}/samenwerking)`,
     `- [Contact](${business.url}/contact)`,
+    `- [Google Bedrijfsprofiel](${business.google.profile})`,
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

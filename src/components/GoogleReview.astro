@@ -1,0 +1,99 @@
+---
+// Link naar het Google Bedrijfsprofiel en een knop om een review te schrijven.
+// Er staan bewust geen sterren of reviewteksten op de site: die horen op Google.
+import GoogleLogo from './GoogleLogo.astro';
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+---
+
+<div class="google reveal">
+  <div class="head">
+    <span class="badge"><GoogleLogo size={28} /></span>
+    <div>
+      <p class="kicker">Google Bedrijfsprofiel</p>
+      <h2 class="title">Tevreden over onze hulp?</h2>
+    </div>
+  </div>
+  <p class="text">
+    Een korte review op Google helpt andere mensen in de buurt om een betrouwbare slotenmaker te vinden. Het duurt
+    nog geen minuut.
+  </p>
+  <div class="actions">
+    <a class="btn btn-blue" href={business.google.review} target="_blank" rel="noopener">
+      <span class="stars" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map(() => (
+          <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
+        ))}
+      </span>
+      Schrijf een review
+    </a>
+    <a class="btn btn-ghost" href={business.google.profile} target="_blank" rel="noopener">
+      <Icon name="pin" /> Bekijk ons profiel op Google
+    </a>
+  </div>
+</div>
+
+<style>
+  .google {
+    border: 1.5px solid var(--line-light);
+    border-radius: var(--radius);
+    background: #fff;
+    padding: clamp(24px, 4vw, 40px);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--line-light);
+  }
+  .kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-ink);
+  }
+  .title {
+    margin: 2px 0 0;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  }
+  .text {
+    color: var(--mute-light);
+    max-width: 56ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .stars {
+    display: inline-flex;
+    gap: 1px;
+  }
+  .btn .stars svg {
+    width: 14px;
+    height: 14px;
+    fill: #fbbc05;
+    stroke: var(--antraciet);
+    stroke-width: 1.2;
+  }
+  @media (max-width: 640px) {
+    .actions .btn {
+      flex: 1 1 100%;
+      justify-content: center;
+      white-space: normal;
+    }
+  }
+</style>

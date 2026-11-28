@@ -1,4 +1,16 @@
 import { business, openingRates } from './business';
+import { plain } from './inline';
+
+/** FAQPage: enkel met vragen die zichtbaar op dezelfde pagina staan. */
+export const faqSchema = (items: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: plain(item.a) },
+  })),
+});
 
 const id = `${business.url}/#bedrijf`;
 
@@ -22,14 +34,17 @@ export const localBusiness = (imageUrl: string) => ({
     addressLocality: business.city,
     addressCountry: business.country,
   },
+  // 24/7 bereikbaar, identiek aan het Google Bedrijfsprofiel en zichtbaar op de site.
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: business.hours.opens,
-      closes: business.hours.closes,
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
     },
   ],
+  hasMap: business.google.profile,
+  sameAs: [business.google.profile],
   areaServed: { '@type': 'Country', name: 'België' },
 });
 
