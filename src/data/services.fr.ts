@@ -19,7 +19,7 @@ export const servicesFr: Service[] = [
     key: 'deur-openen',
     slug: 'ouverture-de-porte',
     name: 'Ouverture de porte, 24/7',
-    seoTitle: 'Ouverture de porte par un serrurier, 24/7',
+    seoTitle: 'Serrurier pour ouverture de porte, 24/7',
     description:
       'Enfermé dehors ou clé perdue ? Locking Solutions à Heers ouvre votre porte jour et nuit, sans dégâts quand c’est possible. Appelez le +32 494 48 66 70.',
     h1: 'Enfermé dehors ? Nous ouvrons votre porte, jour et nuit.',
@@ -127,7 +127,7 @@ export const servicesFr: Service[] = [
     key: 'glasbreuk',
     slug: 'bris-de-vitre',
     name: 'Bris de vitre',
-    seoTitle: 'Bris de vitre après cambriolage ou tempête',
+    seoTitle: 'Bris de vitre : cambriolage ou tempête',
     description:
       'Vitre brisée après un cambriolage ou une tempête ? Locking Solutions ferme l’ouverture avec un panneau en bois, puis remplace le vitrage.',
     h1: 'Vitre brisée ? D’abord fermer, ensuite un nouveau vitrage.',
@@ -270,7 +270,7 @@ export const servicesFr: Service[] = [
     key: 'elektrische-sloten',
     slug: 'serrures-electriques',
     name: 'Serrures électriques',
-    seoTitle: 'Placer une serrure électrique ou motorisée',
+    seoTitle: 'Serrure électrique ou motorisée',
     description:
       'Placer ou réparer une serrure électrique, une serrure motorisée ou une ventouse ? Locking Solutions travaille avec des serrures à solénoïde et motorisées.',
     h1: 'Serrures électriques, serrures motorisées et ventouses.',
@@ -479,7 +479,7 @@ export const servicesFr: Service[] = [
     key: 'vloerveer-glazen-deur',
     slug: 'pivot-de-sol-porte-en-verre',
     name: 'Pivot de sol porte en verre',
-    seoTitle: 'Réparer le pivot de sol d’une porte en verre',
+    seoTitle: 'Réparation pivot de sol porte en verre',
     description:
       'Porte en verre qui claque fort ou frotte au sol ? Locking Solutions répare et remplace pivots de sol (freins de sol) et boîtiers, surtout de DormaKaba.',
     h1: 'Porte en verre qui claque ou qui frotte ? Nous réparons le pivot de sol.',
