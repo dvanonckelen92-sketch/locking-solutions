@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # lokale tooling
 .claude/
+
+# IndexNow-plugin (Netlify-cache)
+.indexnow-state.json

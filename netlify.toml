@@ -10,3 +10,8 @@
   from = "/sitemap.xml"
   to = "/sitemap-index.xml"
   status = 301
+
+# Meldt gewijzigde pagina's aan IndexNow na elke productiedeploy.
+# Sleutel: public/874742ee237cbc415132bba01151daba.txt
+[[plugins]]
+  package = "/netlify/plugins/indexnow"
