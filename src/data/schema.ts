@@ -78,7 +78,6 @@ export const serviceSchema = (name: string, description: string, path: string, w
   url: `${business.url}${path}`,
   provider: { '@id': id },
   areaServed: { '@type': 'Country', name: 'België' },
-  inLanguage: lang === 'fr' ? 'fr-BE' : 'nl-BE',
   ...(withRates ? { offers: rateOffers(path, lang) } : {}),
 });
 
