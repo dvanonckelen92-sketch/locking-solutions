@@ -11,6 +11,15 @@
   to = "/sitemap-index.xml"
   status = 301
 
+# Basis security-headers. Geen CSP: de site gebruikt inline CSS/JS.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
 # Meldt gewijzigde pagina's aan IndexNow na elke productiedeploy.
 # Sleutel: public/874742ee237cbc415132bba01151daba.txt
 [[plugins]]
