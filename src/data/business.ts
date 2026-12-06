@@ -23,7 +23,7 @@ export const business = {
     review: 'https://search.google.com/local/writereview?placeid=ChIJu8XPV9sFwUcROIZrDVI0o-o',
   },
   /** Facebookpagina */
-  facebook: 'https://www.facebook.com/share/1HytzARQQp/',
+  facebook: 'https://www.facebook.com/profile.php?id=61593589590815',
   mapsHref: 'https://www.google.com/maps/place/?q=place_id:ChIJu8XPV9sFwUcROIZrDVI0o-o',
   /** Coördinaten uit het Google Bedrijfsprofiel */
   geo: { lat: 50.7275236, lng: 5.2507217 },
