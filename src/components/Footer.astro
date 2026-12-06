@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import GoogleLogo from './GoogleLogo.astro';
+import FacebookLogo from './FacebookLogo.astro';
 import { areaFor, business, credit } from '../data/business';
 import { getServices } from '../data/services';
 import WhatsAppIcon from './WhatsAppIcon.astro';
@@ -19,6 +20,7 @@ const services = getServices(lang);
       <p class="google-links">
         <a href={business.google.profile} target="_blank" rel="noopener"><GoogleLogo size={18} /> {t.googleProfile}</a>
         <a href={business.google.review} target="_blank" rel="noopener">{t.writeReview}</a>
+        <a href={business.facebook} target="_blank" rel="noopener"><FacebookLogo size={18} /> {t.facebook}</a>
       </p>
     </div>
 

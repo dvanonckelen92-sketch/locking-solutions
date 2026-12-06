@@ -40,6 +40,7 @@ export const GET: APIRoute = () => {
     `- [Samenwerking met vastgoedkantoren, syndici en aannemers](${business.url}/samenwerking)`,
     `- [Contact](${business.url}/contact)`,
     `- [Google Bedrijfsprofiel](${business.google.profile})`,
+    `- [Facebook](${business.facebook})`,
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
