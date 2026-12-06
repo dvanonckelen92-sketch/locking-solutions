@@ -45,7 +45,7 @@ export const localBusiness = (imageUrl: string) => ({
     },
   ],
   hasMap: business.google.profile,
-  sameAs: [business.google.profile],
+  sameAs: [business.google.profile, business.facebook],
   geo: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
   // Focus op ongeveer 30 km rond Heers (Haspengouw), maar actief in heel België.
   areaServed: [
